@@ -1,0 +1,267 @@
+{
+ "scenario": "bank",
+ "phrases": [
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "OPEN",
+    "ACCOUNT"
+   ],
+   "english": "I want to open an account.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "CLOSE",
+    "ACCOUNT"
+   ],
+   "english": "I want to close an account.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "DEPOSIT",
+    "MONEY"
+   ],
+   "english": "I need to deposit money.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "WITHDRAW",
+    "CASH"
+   ],
+   "english": "I want to withdraw cash.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "CARD",
+    "LOST"
+   ],
+   "english": "I lost my card.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "CARD",
+    "STOLEN"
+   ],
+   "english": "My card was stolen.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "ID",
+    "HAVE"
+   ],
+   "english": "Do you have ID?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "PLEASE",
+    "SIGN",
+    "HERE"
+   ],
+   "english": "Please sign here.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "FEE",
+    "HOW",
+    "MUCH"
+   ],
+   "english": "How much is the fee?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "BALANCE",
+    "WANT",
+    "SEE"
+   ],
+   "english": "I want to see my balance.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "TRANSFER",
+    "MONEY"
+   ],
+   "english": "I want to transfer money.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "LOAN"
+   ],
+   "english": "I need a loan.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "INTEREST",
+    "HOW",
+    "MUCH"
+   ],
+   "english": "How much is the interest?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "FORM"
+   ],
+   "english": "I need a form.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "PASSWORD",
+    "FORGET"
+   ],
+   "english": "I forgot my password.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "PROBLEM",
+    "ACCOUNT"
+   ],
+   "english": "I have a problem with my account.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "MISTAKE",
+    "HERE"
+   ],
+   "english": "There is a mistake here.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "TALK",
+    "MANAGER"
+   ],
+   "english": "I want to talk to the manager.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "ADDRESS",
+    "WHAT"
+   ],
+   "english": "What is your address?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "YOU",
+    "PHONE",
+    "NUMBER",
+    "WHAT"
+   ],
+   "english": "What is your phone number?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "PAY",
+    "BILL"
+   ],
+   "english": "I want to pay a bill.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "CHECK",
+    "DEPOSIT"
+   ],
+   "english": "I want to deposit a check.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "SAVE",
+    "MONEY"
+   ],
+   "english": "I want to save money.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "CORRECT",
+    "NO"
+   ],
+   "english": "That is not correct.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "LINE",
+    "WAIT",
+    "PLEASE"
+   ],
+   "english": "Please wait in line.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "APPLY",
+    "LOAN"
+   ],
+   "english": "I want to apply for a loan.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ACCOUNT",
+    "NUMBER",
+    "WHAT"
+   ],
+   "english": "What is the account number?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "CASH",
+    "ONE",
+    "HUNDRED",
+    "DOLLAR"
+   ],
+   "english": "One hundred dollars in cash.",
+   "is_question": false
+  }
+ ]
+}

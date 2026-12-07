@@ -1,0 +1,2771 @@
+{
+ "version": 1,
+ "wlasl_verified": false,
+ "count": 298,
+ "note": "Draft word list; see data/README.md",
+ "signs": [
+  {
+   "gloss": "ME",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 0
+  },
+  {
+   "gloss": "YOU",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 1
+  },
+  {
+   "gloss": "WE",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 2
+  },
+  {
+   "gloss": "THEY",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 3
+  },
+  {
+   "gloss": "HE_SHE",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 4
+  },
+  {
+   "gloss": "MY",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 5
+  },
+  {
+   "gloss": "YOUR",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 6
+  },
+  {
+   "gloss": "WHO",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 7
+  },
+  {
+   "gloss": "WHAT",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 8
+  },
+  {
+   "gloss": "WHERE",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 9
+  },
+  {
+   "gloss": "WHEN",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 10
+  },
+  {
+   "gloss": "WHY",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 11
+  },
+  {
+   "gloss": "HOW",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 12
+  },
+  {
+   "gloss": "WHICH",
+   "category": "question_pronoun",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 13
+  },
+  {
+   "gloss": "HELLO",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 14
+  },
+  {
+   "gloss": "GOODBYE",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 15
+  },
+  {
+   "gloss": "THANK_YOU",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 16
+  },
+  {
+   "gloss": "PLEASE",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 17
+  },
+  {
+   "gloss": "SORRY",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 18
+  },
+  {
+   "gloss": "WELCOME",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 19
+  },
+  {
+   "gloss": "YES",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 20
+  },
+  {
+   "gloss": "NO",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 21
+  },
+  {
+   "gloss": "MAYBE",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 22
+  },
+  {
+   "gloss": "HELP",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 23
+  },
+  {
+   "gloss": "NAME",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 24
+  },
+  {
+   "gloss": "NICE",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 25
+  },
+  {
+   "gloss": "MEET",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 26
+  },
+  {
+   "gloss": "GOOD",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 27
+  },
+  {
+   "gloss": "BAD",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 28
+  },
+  {
+   "gloss": "FINE",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 29
+  },
+  {
+   "gloss": "CAN",
+   "category": "social",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 30
+  },
+  {
+   "gloss": "MAN",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 31
+  },
+  {
+   "gloss": "WOMAN",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 32
+  },
+  {
+   "gloss": "CHILD",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 33
+  },
+  {
+   "gloss": "BABY",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 34
+  },
+  {
+   "gloss": "FAMILY",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 35
+  },
+  {
+   "gloss": "MOTHER",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 36
+  },
+  {
+   "gloss": "FATHER",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 37
+  },
+  {
+   "gloss": "SISTER",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 38
+  },
+  {
+   "gloss": "BROTHER",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 39
+  },
+  {
+   "gloss": "FRIEND",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 40
+  },
+  {
+   "gloss": "PERSON",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 41
+  },
+  {
+   "gloss": "HUSBAND",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 42
+  },
+  {
+   "gloss": "WIFE",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 43
+  },
+  {
+   "gloss": "SON",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 44
+  },
+  {
+   "gloss": "DAUGHTER",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 45
+  },
+  {
+   "gloss": "DEAF",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 46
+  },
+  {
+   "gloss": "HEARING",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 47
+  },
+  {
+   "gloss": "INTERPRETER",
+   "category": "people",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 48
+  },
+  {
+   "gloss": "WANT",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 49
+  },
+  {
+   "gloss": "NEED",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 50
+  },
+  {
+   "gloss": "HAVE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 51
+  },
+  {
+   "gloss": "GO",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 52
+  },
+  {
+   "gloss": "COME",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 53
+  },
+  {
+   "gloss": "GIVE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 54
+  },
+  {
+   "gloss": "TAKE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 55
+  },
+  {
+   "gloss": "KNOW",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 56
+  },
+  {
+   "gloss": "UNDERSTAND",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 57
+  },
+  {
+   "gloss": "THINK",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 58
+  },
+  {
+   "gloss": "FEEL",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 59
+  },
+  {
+   "gloss": "LIKE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 60
+  },
+  {
+   "gloss": "LOVE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 61
+  },
+  {
+   "gloss": "SEE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 62
+  },
+  {
+   "gloss": "LOOK",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 63
+  },
+  {
+   "gloss": "HEAR",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 64
+  },
+  {
+   "gloss": "SAY",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 65
+  },
+  {
+   "gloss": "TELL",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 66
+  },
+  {
+   "gloss": "ASK",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 67
+  },
+  {
+   "gloss": "ANSWER",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 68
+  },
+  {
+   "gloss": "WAIT",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 69
+  },
+  {
+   "gloss": "STOP",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 70
+  },
+  {
+   "gloss": "START",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 71
+  },
+  {
+   "gloss": "FINISH",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 72
+  },
+  {
+   "gloss": "WORK",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 73
+  },
+  {
+   "gloss": "LEARN",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 74
+  },
+  {
+   "gloss": "EAT",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 75
+  },
+  {
+   "gloss": "DRINK",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 76
+  },
+  {
+   "gloss": "SLEEP",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 77
+  },
+  {
+   "gloss": "SIT",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 78
+  },
+  {
+   "gloss": "STAND",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 79
+  },
+  {
+   "gloss": "WALK",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 80
+  },
+  {
+   "gloss": "WRITE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 81
+  },
+  {
+   "gloss": "READ",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 82
+  },
+  {
+   "gloss": "SIGN",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 83
+  },
+  {
+   "gloss": "TALK",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 84
+  },
+  {
+   "gloss": "CALL",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 85
+  },
+  {
+   "gloss": "BUY",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 86
+  },
+  {
+   "gloss": "USE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 87
+  },
+  {
+   "gloss": "TRY",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 88
+  },
+  {
+   "gloss": "FORGET",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 89
+  },
+  {
+   "gloss": "REMEMBER",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 90
+  },
+  {
+   "gloss": "REPEAT",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 91
+  },
+  {
+   "gloss": "SHOW",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 92
+  },
+  {
+   "gloss": "CHANGE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 93
+  },
+  {
+   "gloss": "CHOOSE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 94
+  },
+  {
+   "gloss": "OPEN",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 95
+  },
+  {
+   "gloss": "CLOSE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 96
+  },
+  {
+   "gloss": "LIVE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 97
+  },
+  {
+   "gloss": "MOVE",
+   "category": "verb",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 98
+  },
+  {
+   "gloss": "BIG",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 99
+  },
+  {
+   "gloss": "SMALL",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 100
+  },
+  {
+   "gloss": "HOT",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 101
+  },
+  {
+   "gloss": "COLD",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 102
+  },
+  {
+   "gloss": "NEW",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 103
+  },
+  {
+   "gloss": "OLD",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 104
+  },
+  {
+   "gloss": "SAME",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 105
+  },
+  {
+   "gloss": "DIFFERENT",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 106
+  },
+  {
+   "gloss": "EASY",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 107
+  },
+  {
+   "gloss": "HARD",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 108
+  },
+  {
+   "gloss": "FAST",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 109
+  },
+  {
+   "gloss": "SLOW",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 110
+  },
+  {
+   "gloss": "HAPPY",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 111
+  },
+  {
+   "gloss": "SAD",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 112
+  },
+  {
+   "gloss": "ANGRY",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 113
+  },
+  {
+   "gloss": "TIRED",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 114
+  },
+  {
+   "gloss": "SCARED",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 115
+  },
+  {
+   "gloss": "WORRIED",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 116
+  },
+  {
+   "gloss": "SURE",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 117
+  },
+  {
+   "gloss": "READY",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 118
+  },
+  {
+   "gloss": "BUSY",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 119
+  },
+  {
+   "gloss": "SICK",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 120
+  },
+  {
+   "gloss": "WELL",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 121
+  },
+  {
+   "gloss": "HUNGRY",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 122
+  },
+  {
+   "gloss": "THIRSTY",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 123
+  },
+  {
+   "gloss": "MORE",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 124
+  },
+  {
+   "gloss": "ENOUGH",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 125
+  },
+  {
+   "gloss": "ALL",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 126
+  },
+  {
+   "gloss": "SOME",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 127
+  },
+  {
+   "gloss": "NONE",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 128
+  },
+  {
+   "gloss": "VERY",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 129
+  },
+  {
+   "gloss": "LITTLE",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 130
+  },
+  {
+   "gloss": "MUCH",
+   "category": "descriptor",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 131
+  },
+  {
+   "gloss": "NOW",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 132
+  },
+  {
+   "gloss": "TODAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 133
+  },
+  {
+   "gloss": "TOMORROW",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 134
+  },
+  {
+   "gloss": "YESTERDAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 135
+  },
+  {
+   "gloss": "MORNING",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 136
+  },
+  {
+   "gloss": "AFTERNOON",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 137
+  },
+  {
+   "gloss": "NIGHT",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 138
+  },
+  {
+   "gloss": "WEEK",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 139
+  },
+  {
+   "gloss": "MONTH",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 140
+  },
+  {
+   "gloss": "YEAR",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 141
+  },
+  {
+   "gloss": "TIME",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 142
+  },
+  {
+   "gloss": "LATER",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 143
+  },
+  {
+   "gloss": "BEFORE",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 144
+  },
+  {
+   "gloss": "AFTER",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 145
+  },
+  {
+   "gloss": "ALWAYS",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 146
+  },
+  {
+   "gloss": "NEVER",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 147
+  },
+  {
+   "gloss": "MINUTE",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 148
+  },
+  {
+   "gloss": "HOUR",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 149
+  },
+  {
+   "gloss": "DAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 150
+  },
+  {
+   "gloss": "MONDAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 151
+  },
+  {
+   "gloss": "TUESDAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 152
+  },
+  {
+   "gloss": "WEDNESDAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 153
+  },
+  {
+   "gloss": "THURSDAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 154
+  },
+  {
+   "gloss": "FRIDAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 155
+  },
+  {
+   "gloss": "SATURDAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 156
+  },
+  {
+   "gloss": "SUNDAY",
+   "category": "time",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 157
+  },
+  {
+   "gloss": "ONE",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 158
+  },
+  {
+   "gloss": "TWO",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 159
+  },
+  {
+   "gloss": "THREE",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 160
+  },
+  {
+   "gloss": "FOUR",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 161
+  },
+  {
+   "gloss": "FIVE",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 162
+  },
+  {
+   "gloss": "SIX",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 163
+  },
+  {
+   "gloss": "SEVEN",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 164
+  },
+  {
+   "gloss": "EIGHT",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 165
+  },
+  {
+   "gloss": "NINE",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 166
+  },
+  {
+   "gloss": "TEN",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 167
+  },
+  {
+   "gloss": "HUNDRED",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 168
+  },
+  {
+   "gloss": "THOUSAND",
+   "category": "number",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 169
+  },
+  {
+   "gloss": "HOME",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 170
+  },
+  {
+   "gloss": "SCHOOL",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 171
+  },
+  {
+   "gloss": "STORE",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 172
+  },
+  {
+   "gloss": "RESTROOM",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 173
+  },
+  {
+   "gloss": "STREET",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 174
+  },
+  {
+   "gloss": "CAR",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 175
+  },
+  {
+   "gloss": "BUS",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 176
+  },
+  {
+   "gloss": "HERE",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 177
+  },
+  {
+   "gloss": "THERE",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 178
+  },
+  {
+   "gloss": "WATER",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 179
+  },
+  {
+   "gloss": "FOOD",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 180
+  },
+  {
+   "gloss": "MILK",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 181
+  },
+  {
+   "gloss": "LEFT",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 182
+  },
+  {
+   "gloss": "RIGHT",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 183
+  },
+  {
+   "gloss": "UP",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 184
+  },
+  {
+   "gloss": "DOWN",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 185
+  },
+  {
+   "gloss": "PHONE",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 186
+  },
+  {
+   "gloss": "COMPUTER",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 187
+  },
+  {
+   "gloss": "PAPER",
+   "category": "place_thing",
+   "scenarios": [
+    "general",
+    "clinic",
+    "bank"
+   ],
+   "id": 188
+  },
+  {
+   "gloss": "HEAD",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 189
+  },
+  {
+   "gloss": "EYE",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 190
+  },
+  {
+   "gloss": "EAR",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 191
+  },
+  {
+   "gloss": "NOSE",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 192
+  },
+  {
+   "gloss": "MOUTH",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 193
+  },
+  {
+   "gloss": "TOOTH",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 194
+  },
+  {
+   "gloss": "THROAT",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 195
+  },
+  {
+   "gloss": "NECK",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 196
+  },
+  {
+   "gloss": "SHOULDER",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 197
+  },
+  {
+   "gloss": "ARM",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 198
+  },
+  {
+   "gloss": "HAND",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 199
+  },
+  {
+   "gloss": "FINGER",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 200
+  },
+  {
+   "gloss": "CHEST",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 201
+  },
+  {
+   "gloss": "HEART",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 202
+  },
+  {
+   "gloss": "STOMACH",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 203
+  },
+  {
+   "gloss": "BACK",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 204
+  },
+  {
+   "gloss": "LEG",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 205
+  },
+  {
+   "gloss": "KNEE",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 206
+  },
+  {
+   "gloss": "FOOT",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 207
+  },
+  {
+   "gloss": "SKIN",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 208
+  },
+  {
+   "gloss": "BLOOD",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 209
+  },
+  {
+   "gloss": "BONE",
+   "category": "body",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 210
+  },
+  {
+   "gloss": "PAIN",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 211
+  },
+  {
+   "gloss": "FEVER",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 212
+  },
+  {
+   "gloss": "COUGH",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 213
+  },
+  {
+   "gloss": "SNEEZE",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 214
+  },
+  {
+   "gloss": "VOMIT",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 215
+  },
+  {
+   "gloss": "DIZZY",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 216
+  },
+  {
+   "gloss": "ALLERGY",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 217
+  },
+  {
+   "gloss": "RASH",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 218
+  },
+  {
+   "gloss": "BLEED",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 219
+  },
+  {
+   "gloss": "BREATHE",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 220
+  },
+  {
+   "gloss": "FAINT",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 221
+  },
+  {
+   "gloss": "INFECTION",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 222
+  },
+  {
+   "gloss": "BROKEN",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 223
+  },
+  {
+   "gloss": "BURN",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 224
+  },
+  {
+   "gloss": "CUT",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 225
+  },
+  {
+   "gloss": "WEAK",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 226
+  },
+  {
+   "gloss": "ITCH",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 227
+  },
+  {
+   "gloss": "SWELL",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 228
+  },
+  {
+   "gloss": "HURT",
+   "category": "symptom",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 229
+  },
+  {
+   "gloss": "DOCTOR",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 230
+  },
+  {
+   "gloss": "NURSE",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 231
+  },
+  {
+   "gloss": "HOSPITAL",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 232
+  },
+  {
+   "gloss": "CLINIC",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 233
+  },
+  {
+   "gloss": "PHARMACY",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 234
+  },
+  {
+   "gloss": "MEDICINE",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 235
+  },
+  {
+   "gloss": "PILL",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 236
+  },
+  {
+   "gloss": "SHOT",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 237
+  },
+  {
+   "gloss": "APPOINTMENT",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 238
+  },
+  {
+   "gloss": "EMERGENCY",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 239
+  },
+  {
+   "gloss": "AMBULANCE",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 240
+  },
+  {
+   "gloss": "INSURANCE",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 241
+  },
+  {
+   "gloss": "TEST",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 242
+  },
+  {
+   "gloss": "SURGERY",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 243
+  },
+  {
+   "gloss": "PREGNANT",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 244
+  },
+  {
+   "gloss": "DIABETES",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 245
+  },
+  {
+   "gloss": "DIET",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 246
+  },
+  {
+   "gloss": "EXERCISE",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 247
+  },
+  {
+   "gloss": "REST",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 248
+  },
+  {
+   "gloss": "CHECK",
+   "category": "medical",
+   "scenarios": [
+    "clinic",
+    "bank"
+   ],
+   "id": 249
+  },
+  {
+   "gloss": "SWALLOW",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 250
+  },
+  {
+   "gloss": "EXPLAIN",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 251
+  },
+  {
+   "gloss": "WORSE",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 252
+  },
+  {
+   "gloss": "BETTER",
+   "category": "medical",
+   "scenarios": [
+    "clinic"
+   ],
+   "id": 253
+  },
+  {
+   "gloss": "BANK",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 254
+  },
+  {
+   "gloss": "MONEY",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 255
+  },
+  {
+   "gloss": "ACCOUNT",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 256
+  },
+  {
+   "gloss": "CARD",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 257
+  },
+  {
+   "gloss": "CREDIT",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 258
+  },
+  {
+   "gloss": "LOAN",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 259
+  },
+  {
+   "gloss": "INTEREST",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 260
+  },
+  {
+   "gloss": "SAVE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 261
+  },
+  {
+   "gloss": "DEPOSIT",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 262
+  },
+  {
+   "gloss": "WITHDRAW",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 263
+  },
+  {
+   "gloss": "TRANSFER",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 264
+  },
+  {
+   "gloss": "CASH",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 265
+  },
+  {
+   "gloss": "DOLLAR",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 266
+  },
+  {
+   "gloss": "PAY",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 267
+  },
+  {
+   "gloss": "SELL",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 268
+  },
+  {
+   "gloss": "PRICE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 269
+  },
+  {
+   "gloss": "COST",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 270
+  },
+  {
+   "gloss": "FEE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 271
+  },
+  {
+   "gloss": "BALANCE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 272
+  },
+  {
+   "gloss": "FORM",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 273
+  },
+  {
+   "gloss": "ID",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 274
+  },
+  {
+   "gloss": "NUMBER",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 275
+  },
+  {
+   "gloss": "ADDRESS",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 276
+  },
+  {
+   "gloss": "PASSWORD",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 277
+  },
+  {
+   "gloss": "MANAGER",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 278
+  },
+  {
+   "gloss": "LINE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 279
+  },
+  {
+   "gloss": "SAFE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 280
+  },
+  {
+   "gloss": "LOST",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 281
+  },
+  {
+   "gloss": "STOLEN",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 282
+  },
+  {
+   "gloss": "RENT",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 283
+  },
+  {
+   "gloss": "HOUSE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 284
+  },
+  {
+   "gloss": "BILL",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 285
+  },
+  {
+   "gloss": "FREE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 286
+  },
+  {
+   "gloss": "EXPENSIVE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 287
+  },
+  {
+   "gloss": "CHEAP",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 288
+  },
+  {
+   "gloss": "APPLY",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 289
+  },
+  {
+   "gloss": "CANCEL",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 290
+  },
+  {
+   "gloss": "PROBLEM",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 291
+  },
+  {
+   "gloss": "MISTAKE",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 292
+  },
+  {
+   "gloss": "CORRECT",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 293
+  },
+  {
+   "gloss": "BUSINESS",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 294
+  },
+  {
+   "gloss": "INCOME",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 295
+  },
+  {
+   "gloss": "JOB",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 296
+  },
+  {
+   "gloss": "DOCUMENT",
+   "category": "banking",
+   "scenarios": [
+    "bank"
+   ],
+   "id": 297
+  }
+ ]
+}

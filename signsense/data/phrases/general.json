@@ -1,0 +1,234 @@
+{
+ "scenario": "general",
+ "phrases": [
+  {
+   "gloss": [
+    "YOU",
+    "NAME",
+    "WHAT"
+   ],
+   "english": "What is your name?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "NICE",
+    "MEET",
+    "YOU"
+   ],
+   "english": "Nice to meet you.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "HELLO"
+   ],
+   "english": "Hello.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "GOODBYE"
+   ],
+   "english": "Goodbye.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "THANK_YOU"
+   ],
+   "english": "Thank you.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PLEASE",
+    "HELP",
+    "ME"
+   ],
+   "english": "Please help me.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "UNDERSTAND",
+    "NO"
+   ],
+   "english": "I don't understand.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PLEASE",
+    "REPEAT"
+   ],
+   "english": "Please repeat that.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "UNDERSTAND"
+   ],
+   "english": "Do you understand?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "WHERE",
+    "RESTROOM"
+   ],
+   "english": "Where is the restroom?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "WATER"
+   ],
+   "english": "I need water.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "EAT"
+   ],
+   "english": "I want to eat.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "HUNGRY"
+   ],
+   "english": "I am hungry.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "SORRY"
+   ],
+   "english": "I am sorry.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "FINE"
+   ],
+   "english": "Are you okay?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "FINE"
+   ],
+   "english": "I am fine.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "WORK",
+    "WHERE"
+   ],
+   "english": "Where do you work?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "PLEASE",
+    "WAIT"
+   ],
+   "english": "Please wait.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "SLOW",
+    "PLEASE"
+   ],
+   "english": "Slower, please.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "DEAF"
+   ],
+   "english": "I am deaf.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PLEASE",
+    "WRITE"
+   ],
+   "english": "Please write it down.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "CALL",
+    "FAMILY"
+   ],
+   "english": "I need to call my family.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "TODAY",
+    "ME",
+    "TIRED"
+   ],
+   "english": "I am tired today.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "HOW",
+    "YOU"
+   ],
+   "english": "How are you?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "GO",
+    "HOME"
+   ],
+   "english": "I want to go home.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "HELP",
+    "ME",
+    "CAN"
+   ],
+   "english": "Can you help me?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "INTERPRETER"
+   ],
+   "english": "I need an interpreter.",
+   "is_question": false
+  }
+ ]
+}

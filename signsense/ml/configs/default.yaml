@@ -1,0 +1,10 @@
+seed: 42
+vocab_path: ../data/vocab/vocab.json
+num_frames: 32
+processed_dir: ../data/processed
+export_dir: ../web/public/models
+train:
+  batch_size: 64
+  epochs: 50
+  lr: 0.001
+  label_smoothing: 0.1

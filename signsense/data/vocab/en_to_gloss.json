@@ -1,0 +1,1054 @@
+{
+ "dropped_words": [
+  "a",
+  "am",
+  "an",
+  "and",
+  "are",
+  "at",
+  "be",
+  "been",
+  "did",
+  "do",
+  "does",
+  "for",
+  "in",
+  "is",
+  "it",
+  "of",
+  "on",
+  "that",
+  "the",
+  "this",
+  "to",
+  "was",
+  "were",
+  "will",
+  "with",
+  "would"
+ ],
+ "map": {
+  "account": [
+   "ACCOUNT"
+  ],
+  "ache": [
+   "PAIN"
+  ],
+  "address": [
+   "ADDRESS"
+  ],
+  "after": [
+   "AFTER"
+  ],
+  "afternoon": [
+   "AFTERNOON"
+  ],
+  "again": [
+   "REPEAT"
+  ],
+  "all": [
+   "ALL"
+  ],
+  "allergy": [
+   "ALLERGY"
+  ],
+  "always": [
+   "ALWAYS"
+  ],
+  "ambulance": [
+   "AMBULANCE"
+  ],
+  "angry": [
+   "ANGRY"
+  ],
+  "answer": [
+   "ANSWER"
+  ],
+  "apply": [
+   "APPLY"
+  ],
+  "appointment": [
+   "APPOINTMENT"
+  ],
+  "arm": [
+   "ARM"
+  ],
+  "ask": [
+   "ASK"
+  ],
+  "baby": [
+   "BABY"
+  ],
+  "back": [
+   "BACK"
+  ],
+  "backache": [
+   "BACK",
+   "PAIN"
+  ],
+  "bad": [
+   "BAD"
+  ],
+  "balance": [
+   "BALANCE"
+  ],
+  "bank": [
+   "BANK"
+  ],
+  "bathroom": [
+   "RESTROOM"
+  ],
+  "before": [
+   "BEFORE"
+  ],
+  "better": [
+   "BETTER"
+  ],
+  "big": [
+   "BIG"
+  ],
+  "bill": [
+   "BILL"
+  ],
+  "bleed": [
+   "BLEED"
+  ],
+  "blood": [
+   "BLOOD"
+  ],
+  "bone": [
+   "BONE"
+  ],
+  "breathe": [
+   "BREATHE"
+  ],
+  "broken": [
+   "BROKEN"
+  ],
+  "brother": [
+   "BROTHER"
+  ],
+  "burn": [
+   "BURN"
+  ],
+  "bus": [
+   "BUS"
+  ],
+  "business": [
+   "BUSINESS"
+  ],
+  "busy": [
+   "BUSY"
+  ],
+  "buy": [
+   "BUY"
+  ],
+  "bye": [
+   "GOODBYE"
+  ],
+  "call": [
+   "CALL"
+  ],
+  "can": [
+   "CAN"
+  ],
+  "cancel": [
+   "CANCEL"
+  ],
+  "cant": [
+   "CAN",
+   "NO"
+  ],
+  "car": [
+   "CAR"
+  ],
+  "card": [
+   "CARD"
+  ],
+  "cash": [
+   "CASH"
+  ],
+  "change": [
+   "CHANGE"
+  ],
+  "cheap": [
+   "CHEAP"
+  ],
+  "check": [
+   "CHECK"
+  ],
+  "cheque": [
+   "CHECK"
+  ],
+  "chest": [
+   "CHEST"
+  ],
+  "child": [
+   "CHILD"
+  ],
+  "children": [
+   "CHILD"
+  ],
+  "choose": [
+   "CHOOSE"
+  ],
+  "clinic": [
+   "CLINIC"
+  ],
+  "close": [
+   "CLOSE"
+  ],
+  "cold": [
+   "COLD"
+  ],
+  "come": [
+   "COME"
+  ],
+  "computer": [
+   "COMPUTER"
+  ],
+  "correct": [
+   "CORRECT"
+  ],
+  "cost": [
+   "COST"
+  ],
+  "cough": [
+   "COUGH"
+  ],
+  "credit": [
+   "CREDIT"
+  ],
+  "cut": [
+   "CUT"
+  ],
+  "dad": [
+   "FATHER"
+  ],
+  "daughter": [
+   "DAUGHTER"
+  ],
+  "day": [
+   "DAY"
+  ],
+  "deaf": [
+   "DEAF"
+  ],
+  "deposit": [
+   "DEPOSIT"
+  ],
+  "diabetes": [
+   "DIABETES"
+  ],
+  "diet": [
+   "DIET"
+  ],
+  "different": [
+   "DIFFERENT"
+  ],
+  "dizzy": [
+   "DIZZY"
+  ],
+  "doctor": [
+   "DOCTOR"
+  ],
+  "document": [
+   "DOCUMENT"
+  ],
+  "dollar": [
+   "DOLLAR"
+  ],
+  "dollars": [
+   "DOLLAR"
+  ],
+  "dont": [
+   "NO"
+  ],
+  "down": [
+   "DOWN"
+  ],
+  "drink": [
+   "DRINK"
+  ],
+  "drugs": [
+   "MEDICINE"
+  ],
+  "ear": [
+   "EAR"
+  ],
+  "easy": [
+   "EASY"
+  ],
+  "eat": [
+   "EAT"
+  ],
+  "eight": [
+   "EIGHT"
+  ],
+  "emergency": [
+   "EMERGENCY"
+  ],
+  "enough": [
+   "ENOUGH"
+  ],
+  "exercise": [
+   "EXERCISE"
+  ],
+  "expensive": [
+   "EXPENSIVE"
+  ],
+  "explain": [
+   "EXPLAIN"
+  ],
+  "eye": [
+   "EYE"
+  ],
+  "faint": [
+   "FAINT"
+  ],
+  "family": [
+   "FAMILY"
+  ],
+  "fast": [
+   "FAST"
+  ],
+  "father": [
+   "FATHER"
+  ],
+  "fee": [
+   "FEE"
+  ],
+  "feel": [
+   "FEEL"
+  ],
+  "fever": [
+   "FEVER"
+  ],
+  "fine": [
+   "FINE"
+  ],
+  "finger": [
+   "FINGER"
+  ],
+  "finish": [
+   "FINISH"
+  ],
+  "five": [
+   "FIVE"
+  ],
+  "food": [
+   "FOOD"
+  ],
+  "foot": [
+   "FOOT"
+  ],
+  "forget": [
+   "FORGET"
+  ],
+  "form": [
+   "FORM"
+  ],
+  "four": [
+   "FOUR"
+  ],
+  "free": [
+   "FREE"
+  ],
+  "friday": [
+   "FRIDAY"
+  ],
+  "friend": [
+   "FRIEND"
+  ],
+  "give": [
+   "GIVE"
+  ],
+  "go": [
+   "GO"
+  ],
+  "good": [
+   "GOOD"
+  ],
+  "goodbye": [
+   "GOODBYE"
+  ],
+  "hand": [
+   "HAND"
+  ],
+  "happy": [
+   "HAPPY"
+  ],
+  "hard": [
+   "HARD"
+  ],
+  "have": [
+   "HAVE"
+  ],
+  "he": [
+   "HE_SHE"
+  ],
+  "he she": [
+   "HE_SHE"
+  ],
+  "head": [
+   "HEAD"
+  ],
+  "headache": [
+   "HEAD",
+   "PAIN"
+  ],
+  "hear": [
+   "HEAR"
+  ],
+  "hearing": [
+   "HEARING"
+  ],
+  "heart": [
+   "HEART"
+  ],
+  "hello": [
+   "HELLO"
+  ],
+  "help": [
+   "HELP"
+  ],
+  "her": [
+   "HE_SHE"
+  ],
+  "here": [
+   "HERE"
+  ],
+  "hi": [
+   "HELLO"
+  ],
+  "his": [
+   "HE_SHE"
+  ],
+  "home": [
+   "HOME"
+  ],
+  "hospital": [
+   "HOSPITAL"
+  ],
+  "hot": [
+   "HOT"
+  ],
+  "hour": [
+   "HOUR"
+  ],
+  "house": [
+   "HOUSE"
+  ],
+  "how": [
+   "HOW"
+  ],
+  "how are you": [
+   "HOW",
+   "YOU"
+  ],
+  "how much": [
+   "HOW",
+   "MUCH"
+  ],
+  "hundred": [
+   "HUNDRED"
+  ],
+  "hungry": [
+   "HUNGRY"
+  ],
+  "hurt": [
+   "HURT"
+  ],
+  "hurts": [
+   "PAIN"
+  ],
+  "husband": [
+   "HUSBAND"
+  ],
+  "i": [
+   "ME"
+  ],
+  "id": [
+   "ID"
+  ],
+  "ill": [
+   "SICK"
+  ],
+  "im": [
+   "ME"
+  ],
+  "income": [
+   "INCOME"
+  ],
+  "infection": [
+   "INFECTION"
+  ],
+  "injection": [
+   "SHOT"
+  ],
+  "insurance": [
+   "INSURANCE"
+  ],
+  "interest": [
+   "INTEREST"
+  ],
+  "interpreter": [
+   "INTERPRETER"
+  ],
+  "itch": [
+   "ITCH"
+  ],
+  "job": [
+   "JOB"
+  ],
+  "kid": [
+   "CHILD"
+  ],
+  "kids": [
+   "CHILD"
+  ],
+  "knee": [
+   "KNEE"
+  ],
+  "know": [
+   "KNOW"
+  ],
+  "later": [
+   "LATER"
+  ],
+  "learn": [
+   "LEARN"
+  ],
+  "left": [
+   "LEFT"
+  ],
+  "leg": [
+   "LEG"
+  ],
+  "like": [
+   "LIKE"
+  ],
+  "line": [
+   "LINE"
+  ],
+  "little": [
+   "LITTLE"
+  ],
+  "live": [
+   "LIVE"
+  ],
+  "loan": [
+   "LOAN"
+  ],
+  "look": [
+   "LOOK"
+  ],
+  "lost": [
+   "LOST"
+  ],
+  "love": [
+   "LOVE"
+  ],
+  "man": [
+   "MAN"
+  ],
+  "manager": [
+   "MANAGER"
+  ],
+  "maybe": [
+   "MAYBE"
+  ],
+  "me": [
+   "ME"
+  ],
+  "medication": [
+   "MEDICINE"
+  ],
+  "medicine": [
+   "MEDICINE"
+  ],
+  "meet": [
+   "MEET"
+  ],
+  "milk": [
+   "MILK"
+  ],
+  "mine": [
+   "MY"
+  ],
+  "minute": [
+   "MINUTE"
+  ],
+  "mistake": [
+   "MISTAKE"
+  ],
+  "mom": [
+   "MOTHER"
+  ],
+  "monday": [
+   "MONDAY"
+  ],
+  "money": [
+   "MONEY"
+  ],
+  "month": [
+   "MONTH"
+  ],
+  "more": [
+   "MORE"
+  ],
+  "morning": [
+   "MORNING"
+  ],
+  "mother": [
+   "MOTHER"
+  ],
+  "mouth": [
+   "MOUTH"
+  ],
+  "move": [
+   "MOVE"
+  ],
+  "mr": [],
+  "mrs": [],
+  "much": [
+   "MUCH"
+  ],
+  "mum": [
+   "MOTHER"
+  ],
+  "my": [
+   "MY"
+  ],
+  "name": [
+   "NAME"
+  ],
+  "neck": [
+   "NECK"
+  ],
+  "need": [
+   "NEED"
+  ],
+  "never": [
+   "NEVER"
+  ],
+  "new": [
+   "NEW"
+  ],
+  "nice": [
+   "NICE"
+  ],
+  "night": [
+   "NIGHT"
+  ],
+  "nine": [
+   "NINE"
+  ],
+  "no": [
+   "NO"
+  ],
+  "none": [
+   "NONE"
+  ],
+  "nose": [
+   "NOSE"
+  ],
+  "not": [
+   "NO"
+  ],
+  "now": [
+   "NOW"
+  ],
+  "number": [
+   "NUMBER"
+  ],
+  "nurse": [
+   "NURSE"
+  ],
+  "ok": [
+   "FINE"
+  ],
+  "okay": [
+   "FINE"
+  ],
+  "old": [
+   "OLD"
+  ],
+  "one": [
+   "ONE"
+  ],
+  "open": [
+   "OPEN"
+  ],
+  "pain": [
+   "PAIN"
+  ],
+  "paper": [
+   "PAPER"
+  ],
+  "password": [
+   "PASSWORD"
+  ],
+  "pay": [
+   "PAY"
+  ],
+  "person": [
+   "PERSON"
+  ],
+  "pharmacy": [
+   "PHARMACY"
+  ],
+  "phone": [
+   "PHONE"
+  ],
+  "pill": [
+   "PILL"
+  ],
+  "pin": [
+   "PASSWORD"
+  ],
+  "please": [
+   "PLEASE"
+  ],
+  "pregnant": [
+   "PREGNANT"
+  ],
+  "price": [
+   "PRICE"
+  ],
+  "problem": [
+   "PROBLEM"
+  ],
+  "rash": [
+   "RASH"
+  ],
+  "read": [
+   "READ"
+  ],
+  "ready": [
+   "READY"
+  ],
+  "remember": [
+   "REMEMBER"
+  ],
+  "rent": [
+   "RENT"
+  ],
+  "repeat": [
+   "REPEAT"
+  ],
+  "rest": [
+   "REST"
+  ],
+  "restroom": [
+   "RESTROOM"
+  ],
+  "right": [
+   "RIGHT"
+  ],
+  "sad": [
+   "SAD"
+  ],
+  "safe": [
+   "SAFE"
+  ],
+  "same": [
+   "SAME"
+  ],
+  "saturday": [
+   "SATURDAY"
+  ],
+  "save": [
+   "SAVE"
+  ],
+  "say": [
+   "SAY"
+  ],
+  "scared": [
+   "SCARED"
+  ],
+  "school": [
+   "SCHOOL"
+  ],
+  "see": [
+   "SEE"
+  ],
+  "sell": [
+   "SELL"
+  ],
+  "seven": [
+   "SEVEN"
+  ],
+  "she": [
+   "HE_SHE"
+  ],
+  "shot": [
+   "SHOT"
+  ],
+  "shoulder": [
+   "SHOULDER"
+  ],
+  "show": [
+   "SHOW"
+  ],
+  "sick": [
+   "SICK"
+  ],
+  "sign": [
+   "SIGN"
+  ],
+  "sister": [
+   "SISTER"
+  ],
+  "sit": [
+   "SIT"
+  ],
+  "six": [
+   "SIX"
+  ],
+  "skin": [
+   "SKIN"
+  ],
+  "sleep": [
+   "SLEEP"
+  ],
+  "slow": [
+   "SLOW"
+  ],
+  "small": [
+   "SMALL"
+  ],
+  "sneeze": [
+   "SNEEZE"
+  ],
+  "some": [
+   "SOME"
+  ],
+  "son": [
+   "SON"
+  ],
+  "sorry": [
+   "SORRY"
+  ],
+  "stand": [
+   "STAND"
+  ],
+  "start": [
+   "START"
+  ],
+  "stolen": [
+   "STOLEN"
+  ],
+  "stomach": [
+   "STOMACH"
+  ],
+  "stomachache": [
+   "STOMACH",
+   "PAIN"
+  ],
+  "stop": [
+   "STOP"
+  ],
+  "store": [
+   "STORE"
+  ],
+  "street": [
+   "STREET"
+  ],
+  "sunday": [
+   "SUNDAY"
+  ],
+  "sure": [
+   "SURE"
+  ],
+  "surgery": [
+   "SURGERY"
+  ],
+  "swallow": [
+   "SWALLOW"
+  ],
+  "swell": [
+   "SWELL"
+  ],
+  "take": [
+   "TAKE"
+  ],
+  "talk": [
+   "TALK"
+  ],
+  "tell": [
+   "TELL"
+  ],
+  "ten": [
+   "TEN"
+  ],
+  "test": [
+   "TEST"
+  ],
+  "thank you": [
+   "THANK_YOU"
+  ],
+  "thanks": [
+   "THANK_YOU"
+  ],
+  "there": [
+   "THERE"
+  ],
+  "they": [
+   "THEY"
+  ],
+  "think": [
+   "THINK"
+  ],
+  "thirsty": [
+   "THIRSTY"
+  ],
+  "thousand": [
+   "THOUSAND"
+  ],
+  "three": [
+   "THREE"
+  ],
+  "throat": [
+   "THROAT"
+  ],
+  "throw up": [
+   "VOMIT"
+  ],
+  "thursday": [
+   "THURSDAY"
+  ],
+  "time": [
+   "TIME"
+  ],
+  "tired": [
+   "TIRED"
+  ],
+  "today": [
+   "TODAY"
+  ],
+  "toilet": [
+   "RESTROOM"
+  ],
+  "tomorrow": [
+   "TOMORROW"
+  ],
+  "tooth": [
+   "TOOTH"
+  ],
+  "transfer": [
+   "TRANSFER"
+  ],
+  "try": [
+   "TRY"
+  ],
+  "tuesday": [
+   "TUESDAY"
+  ],
+  "two": [
+   "TWO"
+  ],
+  "understand": [
+   "UNDERSTAND"
+  ],
+  "up": [
+   "UP"
+  ],
+  "use": [
+   "USE"
+  ],
+  "very": [
+   "VERY"
+  ],
+  "vomit": [
+   "VOMIT"
+  ],
+  "wait": [
+   "WAIT"
+  ],
+  "walk": [
+   "WALK"
+  ],
+  "want": [
+   "WANT"
+  ],
+  "water": [
+   "WATER"
+  ],
+  "we": [
+   "WE"
+  ],
+  "weak": [
+   "WEAK"
+  ],
+  "wednesday": [
+   "WEDNESDAY"
+  ],
+  "week": [
+   "WEEK"
+  ],
+  "welcome": [
+   "WELCOME"
+  ],
+  "well": [
+   "WELL"
+  ],
+  "what": [
+   "WHAT"
+  ],
+  "when": [
+   "WHEN"
+  ],
+  "where": [
+   "WHERE"
+  ],
+  "which": [
+   "WHICH"
+  ],
+  "who": [
+   "WHO"
+  ],
+  "why": [
+   "WHY"
+  ],
+  "wife": [
+   "WIFE"
+  ],
+  "withdraw": [
+   "WITHDRAW"
+  ],
+  "withdrawal": [
+   "WITHDRAW"
+  ],
+  "woman": [
+   "WOMAN"
+  ],
+  "work": [
+   "WORK"
+  ],
+  "worried": [
+   "WORRIED"
+  ],
+  "worse": [
+   "WORSE"
+  ],
+  "write": [
+   "WRITE"
+  ],
+  "year": [
+   "YEAR"
+  ],
+  "yes": [
+   "YES"
+  ],
+  "yesterday": [
+   "YESTERDAY"
+  ],
+  "you": [
+   "YOU"
+  ],
+  "your": [
+   "YOUR"
+  ]
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "scenario": "clinic",
+ "phrases": [
+  {
+   "gloss": [
+    "YOU",
+    "PAIN",
+    "WHERE"
+   ],
+   "english": "Where does it hurt?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "HEAD",
+    "PAIN"
+   ],
+   "english": "I have a headache.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "STOMACH",
+    "PAIN"
+   ],
+   "english": "I have a stomach ache.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "CHEST",
+    "PAIN"
+   ],
+   "english": "I have chest pain.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "BACK",
+    "PAIN"
+   ],
+   "english": "My back hurts.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "FEVER"
+   ],
+   "english": "I have a fever.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "COUGH"
+   ],
+   "english": "I have a cough.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "DIZZY"
+   ],
+   "english": "I feel dizzy.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "VOMIT"
+   ],
+   "english": "I have been vomiting.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "BREATHE",
+    "HARD"
+   ],
+   "english": "I have trouble breathing.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PAIN",
+    "START",
+    "WHEN"
+   ],
+   "english": "When did the pain start?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "YOU",
+    "ALLERGY",
+    "HAVE"
+   ],
+   "english": "Do you have allergies?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "ALLERGY",
+    "MEDICINE"
+   ],
+   "english": "I am allergic to medicine.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "TAKE",
+    "MEDICINE"
+   ],
+   "english": "Are you taking medicine?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "DOCTOR"
+   ],
+   "english": "I need a doctor.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "EMERGENCY",
+    "HELP",
+    "ME"
+   ],
+   "english": "Emergency! Help me.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "APPOINTMENT",
+    "TOMORROW"
+   ],
+   "english": "I have an appointment tomorrow.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "PREGNANT"
+   ],
+   "english": "Are you pregnant?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "DIABETES"
+   ],
+   "english": "I have diabetes.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PAIN",
+    "BETTER",
+    "WORSE",
+    "WHICH"
+   ],
+   "english": "Is the pain better or worse?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "INSURANCE",
+    "HAVE"
+   ],
+   "english": "I have insurance.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PLEASE",
+    "BREATHE"
+   ],
+   "english": "Please breathe.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "MEDICINE",
+    "TAKE",
+    "MORNING",
+    "NIGHT"
+   ],
+   "english": "Take the medicine morning and night.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "NEED",
+    "TEST"
+   ],
+   "english": "You need a test.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PAIN",
+    "VERY"
+   ],
+   "english": "Is the pain severe?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "GO",
+    "PHARMACY"
+   ],
+   "english": "I will go to the pharmacy.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "REST",
+    "DRINK",
+    "WATER"
+   ],
+   "english": "Rest and drink water.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "TIRED",
+    "WEAK"
+   ],
+   "english": "I feel tired and weak.",
+   "is_question": false
+  }
+ ]
+}

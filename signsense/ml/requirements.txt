@@ -1,0 +1,10 @@
+numpy
+scikit-learn
+pyyaml
+torch
+onnx
+onnxruntime
+mediapipe
+opencv-python-headless
+pytest
+ruff
