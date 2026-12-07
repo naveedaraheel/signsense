@@ -1,8 +1,15 @@
+import CameraView from "./components/CameraView";
+
 export default function App() {
   return (
-    <main>
-      <h1>SignSense</h1>
-      <p>Setup complete. Camera and landmarks arrive in milestone M1a.</p>
-    </main>
+    <div className="app">
+      <header className="top">
+        <h1>SignSense</h1>
+        <p>ASL and English, both ways. Everything runs on your device.</p>
+      </header>
+      <main>
+        <CameraView />
+      </main>
+    </div>
   );
 }
