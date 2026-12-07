@@ -12,10 +12,10 @@ import json
 import re
 from pathlib import Path
 
-from vocab_source import ALL, DROPPED_WORDS, GROUPS, SYNONYMS
+from vocab_source import ALL, DROPPED_WORDS, GROUPS, SYNONYMS, WLASL_ALIASES
 
 ROOT = Path(__file__).resolve().parents[1]
-MIN_INSTANCES = 8  # below this a sign needs extra own recordings (adjust after seeing counts)
+MIN_INSTANCES = 8  # first guess; WLASL lists 7+ per gloss, real downloadable counts come later
 
 
 def build_signs() -> list[dict]:
@@ -59,7 +59,8 @@ def main() -> None:
         counts = load_wlasl(args.wlasl)
         verified = True
         for s in signs:
-            n = counts.get(s["gloss"].lower().replace("_", " "), 0)
+            s["wlasl_gloss"] = WLASL_ALIASES.get(s["gloss"], s["gloss"].lower().replace("_", " "))
+            n = counts.get(s["wlasl_gloss"], 0)
             s["wlasl_instances"] = n
             s["needs_recording"] = n < MIN_INSTANCES
         missing = [s["gloss"] for s in signs if s["wlasl_instances"] == 0]

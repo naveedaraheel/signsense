@@ -20,3 +20,10 @@ The script lists glosses missing from WLASL or with few videos (those need own r
 Decide with your team whether to drop them (`--drop-missing`) or record them. Then update the
 counts here. Phrase lists in `data/phrases/` are drafts for a domain expert (ideally a Deaf or
 ASL-fluent reviewer) to check: the gloss order and the English wording are NOT yet validated.
+
+## Vocabulary check against WLASL v0.3 (8 Dec 2026)
+- 263 of 298 draft signs found in WLASL (4 matched after aliasing: HE_SHE=she, WORRIED=worry, LOST=lose, STOLEN=steal; aliases need a visual check).
+- 35 not in WLASL: LOOK WELL LITTLE HUNDRED HAND FINGER CHEST LEG KNEE FOOT FEVER RASH BLEED FAINT BROKEN BURN ITCH SWELL CLINIC PHARMACY PILL SHOT AMBULANCE DIET ACCOUNT CREDIT WITHDRAW CASH FEE ID PASSWORD BILL APPLY INCOME JOB
+- 9 listed with only 7 videos: VERY FIVE NINE TEN RESTROOM EMERGENCY BANK LOAN MISTAKE
+- Counts above are videos *listed* in the JSON. The downloadable count is lower (dead links) and is measured in the next step.
+- WLASL terms: academic and computational use only (C-UDA). Raw videos are never committed.

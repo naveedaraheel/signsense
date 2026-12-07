@@ -42,3 +42,13 @@ SYNONYMS: dict[str, list[str]] = {
 # Function words with no sign in ASL gloss order; dropped by englishToGloss.
 DROPPED_WORDS = ["a", "an", "the", "is", "are", "am", "was", "were", "be", "been", "to",
                  "of", "do", "does", "did", "will", "would", "it", "that", "this", "and", "for", "with", "at", "in", "on"]
+
+# Our gloss -> the gloss WLASL uses for the same sign (checked by looking the words up in
+# WLASL_v0.3.json). Only add an entry after watching a WLASL clip to confirm it is the same sign
+# (an English word can have several ASL signs, e.g. "broke" means "no money", not "broken").
+WLASL_ALIASES: dict[str, str] = {
+    "HE_SHE": "she",      # ASL uses one pointing sign for he and she
+    "WORRIED": "worry",
+    "LOST": "lose",
+    "STOLEN": "steal",
+}
