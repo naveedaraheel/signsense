@@ -1,7 +1,7 @@
 {
  "version": 1,
  "wlasl_verified": true,
- "count": 298,
+ "count": 297,
  "note": "Checked against WLASL",
  "signs": [
   {
@@ -1227,19 +1227,6 @@
    "needs_recording": false
   },
   {
-   "gloss": "CHOOSE",
-   "category": "verb",
-   "scenarios": [
-    "general",
-    "clinic",
-    "bank"
-   ],
-   "id": 94,
-   "wlasl_gloss": "choose",
-   "wlasl_instances": 13,
-   "needs_recording": false
-  },
-  {
    "gloss": "OPEN",
    "category": "verb",
    "scenarios": [
@@ -1247,7 +1234,7 @@
     "clinic",
     "bank"
    ],
-   "id": 95,
+   "id": 94,
    "wlasl_gloss": "open",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -1260,7 +1247,7 @@
     "clinic",
     "bank"
    ],
-   "id": 96,
+   "id": 95,
    "wlasl_gloss": "close",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -1273,7 +1260,7 @@
     "clinic",
     "bank"
    ],
-   "id": 97,
+   "id": 96,
    "wlasl_gloss": "live",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -1286,7 +1273,7 @@
     "clinic",
     "bank"
    ],
-   "id": 98,
+   "id": 97,
    "wlasl_gloss": "move",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -1299,7 +1286,7 @@
     "clinic",
     "bank"
    ],
-   "id": 99,
+   "id": 98,
    "wlasl_gloss": "big",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -1312,7 +1299,7 @@
     "clinic",
     "bank"
    ],
-   "id": 100,
+   "id": 99,
    "wlasl_gloss": "small",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -1325,7 +1312,7 @@
     "clinic",
     "bank"
    ],
-   "id": 101,
+   "id": 100,
    "wlasl_gloss": "hot",
    "wlasl_instances": 21,
    "needs_recording": false
@@ -1338,7 +1325,7 @@
     "clinic",
     "bank"
    ],
-   "id": 102,
+   "id": 101,
    "wlasl_gloss": "cold",
    "wlasl_instances": 16,
    "needs_recording": false
@@ -1351,7 +1338,7 @@
     "clinic",
     "bank"
    ],
-   "id": 103,
+   "id": 102,
    "wlasl_gloss": "new",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -1364,7 +1351,7 @@
     "clinic",
     "bank"
    ],
-   "id": 104,
+   "id": 103,
    "wlasl_gloss": "old",
    "wlasl_instances": 16,
    "needs_recording": false
@@ -1377,7 +1364,7 @@
     "clinic",
     "bank"
    ],
-   "id": 105,
+   "id": 104,
    "wlasl_gloss": "same",
    "wlasl_instances": 18,
    "needs_recording": false
@@ -1390,7 +1377,7 @@
     "clinic",
     "bank"
    ],
-   "id": 106,
+   "id": 105,
    "wlasl_gloss": "different",
    "wlasl_instances": 17,
    "needs_recording": false
@@ -1403,7 +1390,7 @@
     "clinic",
     "bank"
    ],
-   "id": 107,
+   "id": 106,
    "wlasl_gloss": "easy",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -1416,7 +1403,7 @@
     "clinic",
     "bank"
    ],
-   "id": 108,
+   "id": 107,
    "wlasl_gloss": "hard",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -1429,7 +1416,7 @@
     "clinic",
     "bank"
    ],
-   "id": 109,
+   "id": 108,
    "wlasl_gloss": "fast",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1442,7 +1429,7 @@
     "clinic",
     "bank"
    ],
-   "id": 110,
+   "id": 109,
    "wlasl_gloss": "slow",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1455,7 +1442,7 @@
     "clinic",
     "bank"
    ],
-   "id": 111,
+   "id": 110,
    "wlasl_gloss": "happy",
    "wlasl_instances": 16,
    "needs_recording": false
@@ -1468,7 +1455,7 @@
     "clinic",
     "bank"
    ],
-   "id": 112,
+   "id": 111,
    "wlasl_gloss": "sad",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -1481,7 +1468,7 @@
     "clinic",
     "bank"
    ],
-   "id": 113,
+   "id": 112,
    "wlasl_gloss": "angry",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -1494,7 +1481,7 @@
     "clinic",
     "bank"
    ],
-   "id": 114,
+   "id": 113,
    "wlasl_gloss": "tired",
    "wlasl_instances": 16,
    "needs_recording": false
@@ -1507,7 +1494,7 @@
     "clinic",
     "bank"
    ],
-   "id": 115,
+   "id": 114,
    "wlasl_gloss": "scared",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1520,7 +1507,7 @@
     "clinic",
     "bank"
    ],
-   "id": 116,
+   "id": 115,
    "wlasl_gloss": "worry",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -1533,7 +1520,7 @@
     "clinic",
     "bank"
    ],
-   "id": 117,
+   "id": 116,
    "wlasl_gloss": "sure",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -1546,7 +1533,7 @@
     "clinic",
     "bank"
    ],
-   "id": 118,
+   "id": 117,
    "wlasl_gloss": "ready",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1559,7 +1546,7 @@
     "clinic",
     "bank"
    ],
-   "id": 119,
+   "id": 118,
    "wlasl_gloss": "busy",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -1572,7 +1559,7 @@
     "clinic",
     "bank"
    ],
-   "id": 120,
+   "id": 119,
    "wlasl_gloss": "sick",
    "wlasl_instances": 17,
    "needs_recording": false
@@ -1585,7 +1572,7 @@
     "clinic",
     "bank"
    ],
-   "id": 121,
+   "id": 120,
    "wlasl_gloss": "well",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -1598,7 +1585,7 @@
     "clinic",
     "bank"
    ],
-   "id": 122,
+   "id": 121,
    "wlasl_gloss": "hungry",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -1611,7 +1598,7 @@
     "clinic",
     "bank"
    ],
-   "id": 123,
+   "id": 122,
    "wlasl_gloss": "thirsty",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -1624,7 +1611,7 @@
     "clinic",
     "bank"
    ],
-   "id": 124,
+   "id": 123,
    "wlasl_gloss": "more",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -1637,7 +1624,7 @@
     "clinic",
     "bank"
    ],
-   "id": 125,
+   "id": 124,
    "wlasl_gloss": "enough",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -1650,7 +1637,7 @@
     "clinic",
     "bank"
    ],
-   "id": 126,
+   "id": 125,
    "wlasl_gloss": "all",
    "wlasl_instances": 21,
    "needs_recording": false
@@ -1663,7 +1650,7 @@
     "clinic",
     "bank"
    ],
-   "id": 127,
+   "id": 126,
    "wlasl_gloss": "some",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -1676,7 +1663,7 @@
     "clinic",
     "bank"
    ],
-   "id": 128,
+   "id": 127,
    "wlasl_gloss": "none",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -1689,7 +1676,7 @@
     "clinic",
     "bank"
    ],
-   "id": 129,
+   "id": 128,
    "wlasl_gloss": "very",
    "wlasl_instances": 7,
    "needs_recording": true
@@ -1702,7 +1689,7 @@
     "clinic",
     "bank"
    ],
-   "id": 130,
+   "id": 129,
    "wlasl_gloss": "little",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -1715,7 +1702,7 @@
     "clinic",
     "bank"
    ],
-   "id": 131,
+   "id": 130,
    "wlasl_gloss": "much",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -1728,7 +1715,7 @@
     "clinic",
     "bank"
    ],
-   "id": 132,
+   "id": 131,
    "wlasl_gloss": "now",
    "wlasl_instances": 21,
    "needs_recording": false
@@ -1741,7 +1728,7 @@
     "clinic",
     "bank"
    ],
-   "id": 133,
+   "id": 132,
    "wlasl_gloss": "today",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -1754,7 +1741,7 @@
     "clinic",
     "bank"
    ],
-   "id": 134,
+   "id": 133,
    "wlasl_gloss": "tomorrow",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1767,7 +1754,7 @@
     "clinic",
     "bank"
    ],
-   "id": 135,
+   "id": 134,
    "wlasl_gloss": "yesterday",
    "wlasl_instances": 17,
    "needs_recording": false
@@ -1780,7 +1767,7 @@
     "clinic",
     "bank"
    ],
-   "id": 136,
+   "id": 135,
    "wlasl_gloss": "morning",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1793,7 +1780,7 @@
     "clinic",
     "bank"
    ],
-   "id": 137,
+   "id": 136,
    "wlasl_gloss": "afternoon",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1806,7 +1793,7 @@
     "clinic",
     "bank"
    ],
-   "id": 138,
+   "id": 137,
    "wlasl_gloss": "night",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1819,7 +1806,7 @@
     "clinic",
     "bank"
    ],
-   "id": 139,
+   "id": 138,
    "wlasl_gloss": "week",
    "wlasl_instances": 17,
    "needs_recording": false
@@ -1832,7 +1819,7 @@
     "clinic",
     "bank"
    ],
-   "id": 140,
+   "id": 139,
    "wlasl_gloss": "month",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -1845,7 +1832,7 @@
     "clinic",
     "bank"
    ],
-   "id": 141,
+   "id": 140,
    "wlasl_gloss": "year",
    "wlasl_instances": 22,
    "needs_recording": false
@@ -1858,7 +1845,7 @@
     "clinic",
     "bank"
    ],
-   "id": 142,
+   "id": 141,
    "wlasl_gloss": "time",
    "wlasl_instances": 19,
    "needs_recording": false
@@ -1871,7 +1858,7 @@
     "clinic",
     "bank"
    ],
-   "id": 143,
+   "id": 142,
    "wlasl_gloss": "later",
    "wlasl_instances": 20,
    "needs_recording": false
@@ -1884,7 +1871,7 @@
     "clinic",
     "bank"
    ],
-   "id": 144,
+   "id": 143,
    "wlasl_gloss": "before",
    "wlasl_instances": 26,
    "needs_recording": false
@@ -1897,7 +1884,7 @@
     "clinic",
     "bank"
    ],
-   "id": 145,
+   "id": 144,
    "wlasl_gloss": "after",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -1910,7 +1897,7 @@
     "clinic",
     "bank"
    ],
-   "id": 146,
+   "id": 145,
    "wlasl_gloss": "always",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -1923,7 +1910,7 @@
     "clinic",
     "bank"
    ],
-   "id": 147,
+   "id": 146,
    "wlasl_gloss": "never",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1936,7 +1923,7 @@
     "clinic",
     "bank"
    ],
-   "id": 148,
+   "id": 147,
    "wlasl_gloss": "minute",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -1949,7 +1936,7 @@
     "clinic",
     "bank"
    ],
-   "id": 149,
+   "id": 148,
    "wlasl_gloss": "hour",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -1962,7 +1949,7 @@
     "clinic",
     "bank"
    ],
-   "id": 150,
+   "id": 149,
    "wlasl_gloss": "day",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -1975,7 +1962,7 @@
     "clinic",
     "bank"
    ],
-   "id": 151,
+   "id": 150,
    "wlasl_gloss": "monday",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -1988,7 +1975,7 @@
     "clinic",
     "bank"
    ],
-   "id": 152,
+   "id": 151,
    "wlasl_gloss": "tuesday",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -2001,7 +1988,7 @@
     "clinic",
     "bank"
    ],
-   "id": 153,
+   "id": 152,
    "wlasl_gloss": "wednesday",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -2014,7 +2001,7 @@
     "clinic",
     "bank"
    ],
-   "id": 154,
+   "id": 153,
    "wlasl_gloss": "thursday",
    "wlasl_instances": 18,
    "needs_recording": false
@@ -2027,7 +2014,7 @@
     "clinic",
     "bank"
    ],
-   "id": 155,
+   "id": 154,
    "wlasl_gloss": "friday",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -2040,7 +2027,7 @@
     "clinic",
     "bank"
    ],
-   "id": 156,
+   "id": 155,
    "wlasl_gloss": "saturday",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -2053,7 +2040,7 @@
     "clinic",
     "bank"
    ],
-   "id": 157,
+   "id": 156,
    "wlasl_gloss": "sunday",
    "wlasl_instances": 16,
    "needs_recording": false
@@ -2066,7 +2053,7 @@
     "clinic",
     "bank"
    ],
-   "id": 158,
+   "id": 157,
    "wlasl_gloss": "one",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -2079,7 +2066,7 @@
     "clinic",
     "bank"
    ],
-   "id": 159,
+   "id": 158,
    "wlasl_gloss": "two",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -2092,7 +2079,7 @@
     "clinic",
     "bank"
    ],
-   "id": 160,
+   "id": 159,
    "wlasl_gloss": "three",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -2105,7 +2092,7 @@
     "clinic",
     "bank"
    ],
-   "id": 161,
+   "id": 160,
    "wlasl_gloss": "four",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -2118,7 +2105,7 @@
     "clinic",
     "bank"
    ],
-   "id": 162,
+   "id": 161,
    "wlasl_gloss": "five",
    "wlasl_instances": 7,
    "needs_recording": true
@@ -2131,7 +2118,7 @@
     "clinic",
     "bank"
    ],
-   "id": 163,
+   "id": 162,
    "wlasl_gloss": "six",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -2144,7 +2131,7 @@
     "clinic",
     "bank"
    ],
-   "id": 164,
+   "id": 163,
    "wlasl_gloss": "seven",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -2157,7 +2144,7 @@
     "clinic",
     "bank"
    ],
-   "id": 165,
+   "id": 164,
    "wlasl_gloss": "eight",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -2170,7 +2157,7 @@
     "clinic",
     "bank"
    ],
-   "id": 166,
+   "id": 165,
    "wlasl_gloss": "nine",
    "wlasl_instances": 7,
    "needs_recording": true
@@ -2183,7 +2170,7 @@
     "clinic",
     "bank"
    ],
-   "id": 167,
+   "id": 166,
    "wlasl_gloss": "ten",
    "wlasl_instances": 7,
    "needs_recording": true
@@ -2196,7 +2183,7 @@
     "clinic",
     "bank"
    ],
-   "id": 168,
+   "id": 167,
    "wlasl_gloss": "hundred",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2209,7 +2196,7 @@
     "clinic",
     "bank"
    ],
-   "id": 169,
+   "id": 168,
    "wlasl_gloss": "thousand",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -2222,7 +2209,7 @@
     "clinic",
     "bank"
    ],
-   "id": 170,
+   "id": 169,
    "wlasl_gloss": "home",
    "wlasl_instances": 16,
    "needs_recording": false
@@ -2235,7 +2222,7 @@
     "clinic",
     "bank"
    ],
-   "id": 171,
+   "id": 170,
    "wlasl_gloss": "school",
    "wlasl_instances": 19,
    "needs_recording": false
@@ -2248,7 +2235,7 @@
     "clinic",
     "bank"
    ],
-   "id": 172,
+   "id": 171,
    "wlasl_gloss": "store",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -2261,7 +2248,7 @@
     "clinic",
     "bank"
    ],
-   "id": 173,
+   "id": 172,
    "wlasl_gloss": "restroom",
    "wlasl_instances": 7,
    "needs_recording": true
@@ -2274,7 +2261,7 @@
     "clinic",
     "bank"
    ],
-   "id": 174,
+   "id": 173,
    "wlasl_gloss": "street",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -2287,7 +2274,7 @@
     "clinic",
     "bank"
    ],
-   "id": 175,
+   "id": 174,
    "wlasl_gloss": "car",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -2300,7 +2287,7 @@
     "clinic",
     "bank"
    ],
-   "id": 176,
+   "id": 175,
    "wlasl_gloss": "bus",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -2313,7 +2300,7 @@
     "clinic",
     "bank"
    ],
-   "id": 177,
+   "id": 176,
    "wlasl_gloss": "here",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -2326,7 +2313,7 @@
     "clinic",
     "bank"
    ],
-   "id": 178,
+   "id": 177,
    "wlasl_gloss": "there",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -2339,7 +2326,7 @@
     "clinic",
     "bank"
    ],
-   "id": 179,
+   "id": 178,
    "wlasl_gloss": "water",
    "wlasl_instances": 18,
    "needs_recording": false
@@ -2352,7 +2339,7 @@
     "clinic",
     "bank"
    ],
-   "id": 180,
+   "id": 179,
    "wlasl_gloss": "food",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -2365,7 +2352,7 @@
     "clinic",
     "bank"
    ],
-   "id": 181,
+   "id": 180,
    "wlasl_gloss": "milk",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -2378,7 +2365,7 @@
     "clinic",
     "bank"
    ],
-   "id": 182,
+   "id": 181,
    "wlasl_gloss": "left",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -2391,7 +2378,7 @@
     "clinic",
     "bank"
    ],
-   "id": 183,
+   "id": 182,
    "wlasl_gloss": "right",
    "wlasl_instances": 18,
    "needs_recording": false
@@ -2404,7 +2391,7 @@
     "clinic",
     "bank"
    ],
-   "id": 184,
+   "id": 183,
    "wlasl_gloss": "up",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -2417,7 +2404,7 @@
     "clinic",
     "bank"
    ],
-   "id": 185,
+   "id": 184,
    "wlasl_gloss": "down",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -2430,7 +2417,7 @@
     "clinic",
     "bank"
    ],
-   "id": 186,
+   "id": 185,
    "wlasl_gloss": "phone",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -2443,7 +2430,7 @@
     "clinic",
     "bank"
    ],
-   "id": 187,
+   "id": 186,
    "wlasl_gloss": "computer",
    "wlasl_instances": 30,
    "needs_recording": false
@@ -2456,7 +2443,7 @@
     "clinic",
     "bank"
    ],
-   "id": 188,
+   "id": 187,
    "wlasl_gloss": "paper",
    "wlasl_instances": 18,
    "needs_recording": false
@@ -2467,7 +2454,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 189,
+   "id": 188,
    "wlasl_gloss": "head",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -2478,7 +2465,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 190,
+   "id": 189,
    "wlasl_gloss": "eye",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -2489,7 +2476,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 191,
+   "id": 190,
    "wlasl_gloss": "ear",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -2500,7 +2487,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 192,
+   "id": 191,
    "wlasl_gloss": "nose",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -2511,7 +2498,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 193,
+   "id": 192,
    "wlasl_gloss": "mouth",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -2522,7 +2509,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 194,
+   "id": 193,
    "wlasl_gloss": "tooth",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -2533,7 +2520,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 195,
+   "id": 194,
    "wlasl_gloss": "throat",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -2544,7 +2531,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 196,
+   "id": 195,
    "wlasl_gloss": "neck",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -2555,7 +2542,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 197,
+   "id": 196,
    "wlasl_gloss": "shoulder",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -2566,7 +2553,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 198,
+   "id": 197,
    "wlasl_gloss": "arm",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -2577,7 +2564,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 199,
+   "id": 198,
    "wlasl_gloss": "hand",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2588,7 +2575,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 200,
+   "id": 199,
    "wlasl_gloss": "finger",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2599,7 +2586,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 201,
+   "id": 200,
    "wlasl_gloss": "chest",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2610,7 +2597,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 202,
+   "id": 201,
    "wlasl_gloss": "heart",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -2621,7 +2608,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 203,
+   "id": 202,
    "wlasl_gloss": "stomach",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -2632,7 +2619,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 204,
+   "id": 203,
    "wlasl_gloss": "back",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -2643,7 +2630,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 205,
+   "id": 204,
    "wlasl_gloss": "leg",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2654,7 +2641,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 206,
+   "id": 205,
    "wlasl_gloss": "knee",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2665,7 +2652,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 207,
+   "id": 206,
    "wlasl_gloss": "foot",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2676,7 +2663,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 208,
+   "id": 207,
    "wlasl_gloss": "skin",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -2687,7 +2674,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 209,
+   "id": 208,
    "wlasl_gloss": "blood",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -2698,7 +2685,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 210,
+   "id": 209,
    "wlasl_gloss": "bone",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -2709,7 +2696,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 211,
+   "id": 210,
    "wlasl_gloss": "pain",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -2720,7 +2707,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 212,
+   "id": 211,
    "wlasl_gloss": "fever",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2731,7 +2718,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 213,
+   "id": 212,
    "wlasl_gloss": "cough",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -2742,7 +2729,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 214,
+   "id": 213,
    "wlasl_gloss": "sneeze",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -2753,7 +2740,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 215,
+   "id": 214,
    "wlasl_gloss": "vomit",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -2764,7 +2751,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 216,
+   "id": 215,
    "wlasl_gloss": "dizzy",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -2775,7 +2762,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 217,
+   "id": 216,
    "wlasl_gloss": "allergy",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -2786,7 +2773,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 218,
+   "id": 217,
    "wlasl_gloss": "rash",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2797,7 +2784,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 219,
+   "id": 218,
    "wlasl_gloss": "bleed",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2808,7 +2795,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 220,
+   "id": 219,
    "wlasl_gloss": "breathe",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -2819,7 +2806,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 221,
+   "id": 220,
    "wlasl_gloss": "faint",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2830,7 +2817,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 222,
+   "id": 221,
    "wlasl_gloss": "infection",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -2841,7 +2828,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 223,
+   "id": 222,
    "wlasl_gloss": "broken",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2852,7 +2839,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 224,
+   "id": 223,
    "wlasl_gloss": "burn",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2863,7 +2850,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 225,
+   "id": 224,
    "wlasl_gloss": "cut",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -2874,7 +2861,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 226,
+   "id": 225,
    "wlasl_gloss": "weak",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -2885,7 +2872,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 227,
+   "id": 226,
    "wlasl_gloss": "itch",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2896,7 +2883,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 228,
+   "id": 227,
    "wlasl_gloss": "swell",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2907,7 +2894,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 229,
+   "id": 228,
    "wlasl_gloss": "hurt",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -2918,7 +2905,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 230,
+   "id": 229,
    "wlasl_gloss": "doctor",
    "wlasl_instances": 19,
    "needs_recording": false
@@ -2929,7 +2916,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 231,
+   "id": 230,
    "wlasl_gloss": "nurse",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -2940,7 +2927,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 232,
+   "id": 231,
    "wlasl_gloss": "hospital",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -2951,7 +2938,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 233,
+   "id": 232,
    "wlasl_gloss": "clinic",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2962,7 +2949,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 234,
+   "id": 233,
    "wlasl_gloss": "pharmacy",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2973,7 +2960,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 235,
+   "id": 234,
    "wlasl_gloss": "medicine",
    "wlasl_instances": 18,
    "needs_recording": false
@@ -2984,7 +2971,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 236,
+   "id": 235,
    "wlasl_gloss": "pill",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -2995,7 +2982,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 237,
+   "id": 236,
    "wlasl_gloss": "shot",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3006,7 +2993,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 238,
+   "id": 237,
    "wlasl_gloss": "appointment",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -3017,7 +3004,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 239,
+   "id": 238,
    "wlasl_gloss": "emergency",
    "wlasl_instances": 7,
    "needs_recording": true
@@ -3028,7 +3015,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 240,
+   "id": 239,
    "wlasl_gloss": "ambulance",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3039,7 +3026,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 241,
+   "id": 240,
    "wlasl_gloss": "insurance",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -3050,7 +3037,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 242,
+   "id": 241,
    "wlasl_gloss": "test",
    "wlasl_instances": 16,
    "needs_recording": false
@@ -3061,7 +3048,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 243,
+   "id": 242,
    "wlasl_gloss": "surgery",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -3072,7 +3059,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 244,
+   "id": 243,
    "wlasl_gloss": "pregnant",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -3083,7 +3070,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 245,
+   "id": 244,
    "wlasl_gloss": "diabetes",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -3094,7 +3081,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 246,
+   "id": 245,
    "wlasl_gloss": "diet",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3105,7 +3092,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 247,
+   "id": 246,
    "wlasl_gloss": "exercise",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -3116,7 +3103,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 248,
+   "id": 247,
    "wlasl_gloss": "rest",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -3128,7 +3115,7 @@
     "clinic",
     "bank"
    ],
-   "id": 249,
+   "id": 248,
    "wlasl_gloss": "check",
    "wlasl_instances": 17,
    "needs_recording": false
@@ -3139,7 +3126,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 250,
+   "id": 249,
    "wlasl_gloss": "swallow",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -3150,7 +3137,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 251,
+   "id": 250,
    "wlasl_gloss": "explain",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -3161,7 +3148,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 252,
+   "id": 251,
    "wlasl_gloss": "worse",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -3172,7 +3159,7 @@
    "scenarios": [
     "clinic"
    ],
-   "id": 253,
+   "id": 252,
    "wlasl_gloss": "better",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -3183,7 +3170,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 254,
+   "id": 253,
    "wlasl_gloss": "bank",
    "wlasl_instances": 7,
    "needs_recording": true
@@ -3194,7 +3181,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 255,
+   "id": 254,
    "wlasl_gloss": "money",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -3205,7 +3192,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 256,
+   "id": 255,
    "wlasl_gloss": "account",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3216,7 +3203,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 257,
+   "id": 256,
    "wlasl_gloss": "card",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -3227,7 +3214,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 258,
+   "id": 257,
    "wlasl_gloss": "credit",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3238,7 +3225,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 259,
+   "id": 258,
    "wlasl_gloss": "loan",
    "wlasl_instances": 7,
    "needs_recording": true
@@ -3249,7 +3236,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 260,
+   "id": 259,
    "wlasl_gloss": "interest",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -3260,7 +3247,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 261,
+   "id": 260,
    "wlasl_gloss": "save",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -3271,7 +3258,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 262,
+   "id": 261,
    "wlasl_gloss": "deposit",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -3282,7 +3269,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 263,
+   "id": 262,
    "wlasl_gloss": "withdraw",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3293,7 +3280,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 264,
+   "id": 263,
    "wlasl_gloss": "transfer",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -3304,7 +3291,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 265,
+   "id": 264,
    "wlasl_gloss": "cash",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3315,7 +3302,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 266,
+   "id": 265,
    "wlasl_gloss": "dollar",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -3326,7 +3313,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 267,
+   "id": 266,
    "wlasl_gloss": "pay",
    "wlasl_instances": 14,
    "needs_recording": false
@@ -3337,7 +3324,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 268,
+   "id": 267,
    "wlasl_gloss": "sell",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -3348,7 +3335,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 269,
+   "id": 268,
    "wlasl_gloss": "price",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -3359,7 +3346,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 270,
+   "id": 269,
    "wlasl_gloss": "cost",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -3370,7 +3357,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 271,
+   "id": 270,
    "wlasl_gloss": "fee",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3381,7 +3368,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 272,
+   "id": 271,
    "wlasl_gloss": "balance",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -3392,7 +3379,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 273,
+   "id": 272,
    "wlasl_gloss": "form",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -3403,7 +3390,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 274,
+   "id": 273,
    "wlasl_gloss": "id",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3414,7 +3401,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 275,
+   "id": 274,
    "wlasl_gloss": "number",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -3425,7 +3412,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 276,
+   "id": 275,
    "wlasl_gloss": "address",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -3436,7 +3423,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 277,
+   "id": 276,
    "wlasl_gloss": "password",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3447,7 +3434,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 278,
+   "id": 277,
    "wlasl_gloss": "manager",
    "wlasl_instances": 9,
    "needs_recording": false
@@ -3458,7 +3445,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 279,
+   "id": 278,
    "wlasl_gloss": "line",
    "wlasl_instances": 10,
    "needs_recording": false
@@ -3469,7 +3456,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 280,
+   "id": 279,
    "wlasl_gloss": "safe",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -3480,7 +3467,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 281,
+   "id": 280,
    "wlasl_gloss": "lose",
    "wlasl_instances": 16,
    "needs_recording": false
@@ -3491,7 +3478,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 282,
+   "id": 281,
    "wlasl_gloss": "steal",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -3502,7 +3489,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 283,
+   "id": 282,
    "wlasl_gloss": "rent",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -3513,7 +3500,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 284,
+   "id": 283,
    "wlasl_gloss": "house",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -3524,7 +3511,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 285,
+   "id": 284,
    "wlasl_gloss": "bill",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3535,7 +3522,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 286,
+   "id": 285,
    "wlasl_gloss": "free",
    "wlasl_instances": 8,
    "needs_recording": false
@@ -3546,7 +3533,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 287,
+   "id": 286,
    "wlasl_gloss": "expensive",
    "wlasl_instances": 13,
    "needs_recording": false
@@ -3557,7 +3544,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 288,
+   "id": 287,
    "wlasl_gloss": "cheap",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -3568,7 +3555,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 289,
+   "id": 288,
    "wlasl_gloss": "apply",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3579,7 +3566,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 290,
+   "id": 289,
    "wlasl_gloss": "cancel",
    "wlasl_instances": 11,
    "needs_recording": false
@@ -3590,7 +3577,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 291,
+   "id": 290,
    "wlasl_gloss": "problem",
    "wlasl_instances": 16,
    "needs_recording": false
@@ -3601,7 +3588,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 292,
+   "id": 291,
    "wlasl_gloss": "mistake",
    "wlasl_instances": 7,
    "needs_recording": true
@@ -3612,7 +3599,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 293,
+   "id": 292,
    "wlasl_gloss": "correct",
    "wlasl_instances": 12,
    "needs_recording": false
@@ -3623,7 +3610,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 294,
+   "id": 293,
    "wlasl_gloss": "business",
    "wlasl_instances": 15,
    "needs_recording": false
@@ -3634,7 +3621,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 295,
+   "id": 294,
    "wlasl_gloss": "income",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3645,7 +3632,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 296,
+   "id": 295,
    "wlasl_gloss": "job",
    "wlasl_instances": 0,
    "needs_recording": true
@@ -3656,7 +3643,7 @@
    "scenarios": [
     "bank"
    ],
-   "id": 297,
+   "id": 296,
    "wlasl_gloss": "document",
    "wlasl_instances": 8,
    "needs_recording": false

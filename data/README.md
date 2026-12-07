@@ -33,3 +33,9 @@ ASL-fluent reviewer) to check: the gloss order and the English wording are NOT y
 - All 263 of our matched signs are present. Videos per sign: min 3, median 7, max 16 (under 5: 14 signs, 5-9: 206, 10+: 43).
 - Signs with only 3-4 videos: ME HELLO START RESTROOM SHOULDER BONE SNEEZE DIZZY EMERGENCY BANK LOAN ADDRESS FREE MISTAKE.
 - Downloaded to D:\datasets\wlasl_hf (outside the repo). Terms: academic and computational use only (C-UDA).
+
+## Download result (8 Dec 2026)
+- Downloaded 1,942 of 1,952 listed videos (about 914 MB) to D:\datasets\wlasl_hf. The other 10 are not in the Hugging Face copy (CHOOSE 8, CHILD 2).
+- CHOOSE removed from the vocabulary (0 videos). Vocabulary is now 297 signs. CHILD kept (5 or more videos).
+- Usable videos per sign: min 3, median 7, max 16. Under 5 videos: BANK LOAN RESTROOM ADDRESS BONE DIZZY EMERGENCY FREE HELLO ME MISTAKE SHOULDER SNEEZE START.
+- Clips: one signer, up to about 3 seconds, signer clearly visible (checked by watching samples).
