@@ -27,3 +27,9 @@ ASL-fluent reviewer) to check: the gloss order and the English wording are NOT y
 - 9 listed with only 7 videos: VERY FIVE NINE TEN RESTROOM EMERGENCY BANK LOAN MISTAKE
 - Counts above are videos *listed* in the JSON. The downloadable count is lower (dead links) and is measured in the next step.
 - WLASL terms: academic and computational use only (C-UDA). Raw videos are never committed.
+
+## Hugging Face copy of WLASL (Voxel51/WLASL), checked 8 Dec 2026
+- 11,980 videos, 2,000 glosses, 5.5 GB total. No train/val/test tags: build splits from WLASL_v0.3.json (video_id = filename stem).
+- All 263 of our matched signs are present. Videos per sign: min 3, median 7, max 16 (under 5: 14 signs, 5-9: 206, 10+: 43).
+- Signs with only 3-4 videos: ME HELLO START RESTROOM SHOULDER BONE SNEEZE DIZZY EMERGENCY BANK LOAN ADDRESS FREE MISTAKE.
+- Downloaded to D:\datasets\wlasl_hf (outside the repo). Terms: academic and computational use only (C-UDA).
