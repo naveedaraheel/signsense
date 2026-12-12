@@ -31,3 +31,11 @@ MODEL_URLS = {
 # saying whether hand slot 0 / slot 1 was detected (a missing hand is stored as zeros).
 N_FRAMES = 32
 N_SEQ_FEATURES = N_FEATURES + 2
+
+# Left-right mirroring (for augmentation): which saved point swaps with which.
+# Pose positions inside POSE_IDX: 0 nose, 1/2 shoulders, 3/4 elbows, 5/6 wrists.
+POSE_MIRROR = [0, 2, 1, 4, 3, 6, 5]
+# Face-mesh symmetry pairs (standard mesh left/right counterparts); points not listed map to themselves.
+_FACE_PAIRS = {70: 300, 63: 293, 105: 334, 66: 296, 107: 336, 33: 263, 133: 362, 159: 386, 145: 374, 61: 291}
+_FACE_PARTNER = {**_FACE_PAIRS, **{v: k for k, v in _FACE_PAIRS.items()}}
+FACE_MIRROR = [FACE_IDX.index(_FACE_PARTNER.get(i, i)) for i in FACE_IDX]

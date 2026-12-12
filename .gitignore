@@ -9,3 +9,4 @@ data/processed/*
 !data/processed/.gitkeep
 web/public/models/*.onnx
 .DS_Store
+ml/checkpoints/
