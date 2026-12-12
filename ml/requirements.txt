@@ -8,3 +8,4 @@ mediapipe
 opencv-python-headless
 pytest
 ruff
+onnxscript

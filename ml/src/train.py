@@ -63,7 +63,7 @@ def train(x_tr, y_tr, x_va, y_va, n_classes, epochs=80, lr=2e-3, batch=64, label
             loss.backward()
             opt.step()
             sched.step()
-            total += float(loss) * len(idx)
+            total += loss.item() * len(idx)
         val = evaluate(model, x_va, y_va)
         history.append({"epoch": epoch, "loss": total / len(x_tr), **{f"val_{k}": v for k, v in val.items()}})
         if (val["top1"], val["top5"]) > best:

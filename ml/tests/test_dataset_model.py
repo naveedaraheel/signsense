@@ -65,3 +65,19 @@ def test_model_and_training_loop_on_easy_data() -> None:
     tr = np.arange(64) % 4 != 0
     trained, hist = train(x[tr], y[tr], x[~tr], y[~tr], 4, epochs=8, batch=16, aug=True, log=lambda *_: None)
     assert evaluate(trained, x[~tr], y[~tr])["top1"] > 0.8 and len(hist) == 8
+
+
+def test_onnx_export_matches_pytorch(tmp_path) -> None:
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("onnx")
+    pytest.importorskip("onnxruntime")
+    from src.export_onnx import check_parity, export
+    from src.model import SignCNN
+
+    model = SignCNN(9).eval()
+    path = tmp_path / "m.onnx"
+    export(model, path)
+    x = np.random.default_rng(0).normal(size=(5, N_FRAMES, N_SEQ_FEATURES)).astype(np.float32)
+    worst, agree = check_parity(model, path, x)
+    assert worst < 1e-3 and agree == 1.0
+    assert torch is not None
