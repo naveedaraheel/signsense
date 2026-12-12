@@ -26,3 +26,8 @@ MODEL_URLS = {
     "pose_landmarker_lite.task": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
     "face_landmarker.task": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
 }
+
+# Model input (PRD 10.2): 32 time steps. Each step = 222 body-relative coordinates plus 2 flags
+# saying whether hand slot 0 / slot 1 was detected (a missing hand is stored as zeros).
+N_FRAMES = 32
+N_SEQ_FEATURES = N_FEATURES + 2
