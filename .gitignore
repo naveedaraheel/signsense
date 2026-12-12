@@ -10,3 +10,4 @@ data/processed/*
 web/public/models/*.onnx
 .DS_Store
 ml/checkpoints/
+web/src/tests/fixtures/real_*.json
