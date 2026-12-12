@@ -55,6 +55,7 @@ def test_build_sequence_shape_and_missing_hands() -> None:
 
 
 def test_baseline_learns_an_easy_synthetic_problem() -> None:
+    pytest.importorskip("sklearn")
     rng = np.random.default_rng(2)
     centres = rng.normal(size=(5, 60)) * 3
     y = np.repeat(np.arange(5), 12)

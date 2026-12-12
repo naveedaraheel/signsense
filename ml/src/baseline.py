@@ -23,14 +23,23 @@ def topk_accuracy(proba: np.ndarray, classes: np.ndarray, y_true: np.ndarray, k:
     return float(np.mean([y in row for y, row in zip(y_true, top, strict=True)]))
 
 
+def make_classifier(c: float):
+    """Logistic regression. Newer scikit-learn renamed C to alpha (alpha = 1/C); support both."""
+    from sklearn.linear_model import LogisticRegression
+
+    try:
+        return LogisticRegression(alpha=1.0 / c, max_iter=2000)
+    except TypeError:  # older scikit-learn
+        return LogisticRegression(C=c, max_iter=2000)
+
+
 def fit_and_eval(x_train, y_train, evals: dict, n_components: int = 128, c: float = 0.5) -> dict:
     from sklearn.decomposition import PCA
-    from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
 
     n_components = min(n_components, x_train.shape[0] - 1, x_train.shape[1])
-    model = make_pipeline(StandardScaler(), PCA(n_components, random_state=0), LogisticRegression(C=c, max_iter=2000))
+    model = make_pipeline(StandardScaler(), PCA(n_components, random_state=0), make_classifier(c))
     model.fit(x_train, y_train)
     classes = model.classes_
     out = {}

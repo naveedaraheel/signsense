@@ -6,6 +6,8 @@ Pure numpy so the same maths can be ported to the browser later (web/src/core).
 """
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 
 from .landmark_spec import N_FRAMES, N_SEQ_FEATURES
@@ -36,7 +38,9 @@ def fill_short_gaps(arr: np.ndarray, present: np.ndarray, max_gap: int = 5) -> t
 def normalise(hands: np.ndarray, pose: np.ndarray, face: np.ndarray):
     """Centre on the mid-shoulder point of each frame; divide by the video's median shoulder width."""
     sh = pose[:, [L_SHOULDER, R_SHOULDER], :]  # (T, 2, 3)
-    centre = np.nanmean(sh, axis=1)  # (T, 3)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)  # frames with no body give NaN, handled below
+        centre = np.nanmean(sh, axis=1)  # (T, 3)
     width = np.linalg.norm(sh[:, 0, :] - sh[:, 1, :], axis=1)
     scale = np.nanmedian(width) if np.any(~np.isnan(width)) else np.nan
     if not np.isfinite(scale) or scale < 1e-6:
