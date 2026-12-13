@@ -10,7 +10,8 @@ const bytes = new Uint8Array(readFileSync(new URL("./fixtures/tiny_model.onnx", 
 const info: ModelInfo = { classes: expected.classes, n_frames: 32, n_features: 224, input: "landmarks", output: "logits" };
 
 const rec = (o: Partial<TestRecord>): TestRecord => ({
-  file: "A__1.mp4", expected: "A", predicted: "A", rank: 1, segments: 1, framesProcessed: 20, seconds: 4, ...o,
+  file: "A__1.mp4", expected: "A", predicted: "A", rank: 1, segments: 1, framesProcessed: 20, seconds: 4,
+  handFrames: 18, activeFrames: 15, maxMotion: 2.5, ...o,
 });
 
 describe("test bookkeeping", () => {
@@ -36,7 +37,7 @@ describe("test bookkeeping", () => {
   });
   it("writes a CSV that survives commas and quotes", () => {
     const csv = toCsv([rec({ predicted: '(error: a, "b")' })]);
-    expect(csv.split("\n")[0]).toBe("file,expected,predicted,rank,segments,frames_processed,seconds");
+    expect(csv.split("\n")[0]).toBe("file,expected,predicted,rank,segments,frames_processed,seconds,hand_frames,active_frames,max_motion");
     expect(csv).toContain('"(error: a, ""b"")"');
   });
 });

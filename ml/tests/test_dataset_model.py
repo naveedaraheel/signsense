@@ -81,3 +81,34 @@ def test_onnx_export_matches_pytorch(tmp_path) -> None:
     worst, agree = check_parity(model, path, x)
     assert worst < 1e-3 and agree == 1.0
     assert torch is not None
+
+
+def test_lower_frame_rate_variants_have_the_same_shape_but_different_values(tmp_path) -> None:
+    from src.dataset import load_sequences, load_splits_at, load_train_variants
+
+    csv_path, land = _make_dataset(tmp_path)
+    ids = ["AA0", "AA1", "BB0"]
+    full = load_sequences(land, ids, None, 1)
+    slow = load_sequences(land, ids, None, 3)
+    assert full.shape == slow.shape == (3, N_FRAMES, N_SEQ_FEATURES)
+    assert not np.allclose(full, slow)
+    np.testing.assert_array_equal(slow, load_sequences(land, ids, None, 3))  # repeatable
+
+    var = load_train_variants(csv_path, land, ks=(1, 2, 3))
+    assert var.shape == (4, 3, N_FRAMES, N_SEQ_FEATURES)
+    np.testing.assert_array_equal(var[:, 0], load_splits_at(csv_path, land, 1)["train"][0])
+    assert (tmp_path / "sequences_32_k3.npz").exists() and (tmp_path / "sequences_32.npz").exists()
+
+
+def test_training_with_several_frame_rates_and_validation_sets() -> None:
+    pytest.importorskip("torch")
+    from src.train import evaluate, train
+
+    rng = np.random.default_rng(0)
+    centres = rng.normal(size=(4, N_FRAMES, N_SEQ_FEATURES)).astype(np.float32)
+    y = np.repeat(np.arange(4), 16)
+    base = centres[y] + rng.normal(size=(64, N_FRAMES, N_SEQ_FEATURES)).astype(np.float32) * 0.2
+    variants = np.stack([base, base + 0.05, base - 0.05], axis=1).astype(np.float32)  # (64, 3, T, F)
+    tr = np.arange(64) % 4 != 0
+    model, hist = train(variants[tr], y[tr], [base[~tr], base[~tr] + 0.05], y[~tr], 4, epochs=8, batch=16, log=lambda *_: None)
+    assert evaluate(model, base[~tr], y[~tr])["top1"] > 0.8 and len(hist) == 8

@@ -46,6 +46,14 @@ export interface Segment {
 
 export type SegmenterState = "idle" | "signing";
 
+/** Counters for diagnosing why a sign was or was not found. */
+export interface SegmenterStats {
+  frames: number; // frames received
+  handFrames: number; // frames with at least one hand detected
+  activeFrames: number; // frames where a hand was visible AND moving (or had just appeared)
+  maxMotion: number; // fastest wrist speed seen, in shoulder-widths per second
+}
+
 interface Item { frame: PackedFrame; t: number; active: boolean }
 
 const FALLBACK_SHOULDER_WIDTH = 0.25;
@@ -69,6 +77,7 @@ export class Segmenter {
   private runStart: number | null = null; // index in `items` where the current active run began
   private lastActive: number | null = null; // time of the latest active frame
   private _state: SegmenterState = "idle";
+  readonly stats: SegmenterStats = { frames: 0, handFrames: 0, activeFrames: 0, maxMotion: 0 };
 
   constructor(private readonly cfg: SegmenterConfig = DEFAULT_SEGMENTER) {}
 
@@ -109,6 +118,10 @@ export class Segmenter {
     const m = this.motion(frame, tMs);
     // a hand that just appeared (nothing to compare with) counts as movement
     const active = anyHand && (m === null || m >= this.cfg.motionThreshold);
+    this.stats.frames++;
+    if (anyHand) this.stats.handFrames++;
+    if (active) this.stats.activeFrames++;
+    if (m !== null && m > this.stats.maxMotion) this.stats.maxMotion = m;
     this.prev = { frame, t: tMs };
     this.items.push({ frame, t: tMs, active });
     if (active) this.lastActive = tMs;

@@ -21,7 +21,7 @@ import torch
 from torch import nn
 
 from .augment import augment
-from .dataset import ROOT, encode_labels, load_splits
+from .dataset import ROOT, encode_labels, load_splits_at
 from .landmark_spec import N_FRAMES, N_SEQ_FEATURES
 from .model import SignCNN, count_parameters
 
@@ -42,7 +42,14 @@ def evaluate(model: nn.Module, x: np.ndarray, y: np.ndarray, batch: int = 256) -
 
 def train(x_tr, y_tr, x_va, y_va, n_classes, epochs=80, lr=2e-3, batch=64, label_smoothing=0.1,
           aug=True, mirror=True, seed=42, log=print):
-    """Returns (model with the best validation weights, history)."""
+    """Returns (model with the best validation weights, history).
+
+    x_tr: (N, frames, features) or (N, V, frames, features), where V are the same videos at different
+    frame rates (one is picked at random each time). x_va: one array or a list of arrays (one per
+    frame rate); the best epoch is the one with the best average over them.
+    """
+    x_val_sets = [x_va] if isinstance(x_va, np.ndarray) else list(x_va)
+    n_variants = x_tr.shape[1] if x_tr.ndim == 4 else 0
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     model = SignCNN(n_classes)
@@ -57,14 +64,17 @@ def train(x_tr, y_tr, x_va, y_va, n_classes, epochs=80, lr=2e-3, batch=64, label
         total = 0.0
         for i in range(0, len(order), batch):
             idx = order[i : i + batch]
-            xb = np.stack([augment(x_tr[j], rng, mirror) if aug else x_tr[j] for j in idx]).astype(np.float32)
+            pick = (lambda j: x_tr[j, rng.integers(n_variants)]) if n_variants else (lambda j: x_tr[j])
+            xb = np.stack([augment(pick(j), rng, mirror) if aug else pick(j) for j in idx]).astype(np.float32)
             loss = loss_fn(model(torch.from_numpy(xb)), torch.from_numpy(y_tr[idx]))
             opt.zero_grad()
             loss.backward()
             opt.step()
             sched.step()
             total += loss.item() * len(idx)
-        val = evaluate(model, x_va, y_va)
+        scores = [evaluate(model, xv, y_va) for xv in x_val_sets]
+        val = {"top1": float(np.mean([r["top1"] for r in scores])), "top5": float(np.mean([r["top5"] for r in scores])),
+               "n": scores[0]["n"]}
         history.append({"epoch": epoch, "loss": total / len(x_tr), **{f"val_{k}": v for k, v in val.items()}})
         if (val["top1"], val["top5"]) > best:
             best, best_state = (val["top1"], val["top5"]), copy.deepcopy(model.state_dict())
@@ -90,6 +100,11 @@ def selftest() -> None:
     print("SELF-TEST PASSED")
 
 
+# Frame rates the model is trained and judged at. The live page processes about 8 to 12 frames per
+# second, while the training videos have 25, so signs reach the model much more coarsely when live.
+RATES = {1: "full speed (25 fps)", 2: "half (about 12 fps)", 3: "a third (about 8 fps)"}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
@@ -102,6 +117,7 @@ def main() -> None:
     ap.add_argument("--label-smoothing", type=float, default=0.1)
     ap.add_argument("--no-aug", action="store_true")
     ap.add_argument("--no-mirror", action="store_true")
+    ap.add_argument("--no-live-aug", action="store_true", help="train on full-speed frames only (for comparison)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--name", default="sign_cnn")
     args = ap.parse_args()
@@ -109,31 +125,38 @@ def main() -> None:
         selftest()
         return
 
-    print("loading data (the first run builds a cache and takes about a minute) ...", flush=True)
-    data = load_splits(args.splits, args.landmarks)
-    classes, y_tr, y_va, y_te = encode_labels(data["train"][1], data["val"][1], data["test"][1])
-    x_tr, (x_va, _), (x_te, _) = data["train"][0], data["val"], data["test"]
+    print("loading data (the first run builds caches for three frame rates and takes a few minutes) ...", flush=True)
+    at = {k: load_splits_at(args.splits, args.landmarks, k) for k in RATES}
+    classes, y_tr, y_va, y_te = encode_labels(at[1]["train"][1], at[1]["val"][1], at[1]["test"][1])
     keep_va, keep_te = y_va >= 0, y_te >= 0
-    print(f"{len(classes)} signs | train {len(x_tr)}, val {int(keep_va.sum())}, test {int(keep_te.sum())}", flush=True)
+    x_tr = at[1]["train"][0] if args.no_live_aug else np.stack([at[k]["train"][0] for k in RATES], axis=1)
+    print(f"{len(classes)} signs | train {len(y_tr)}, val {int(keep_va.sum())}, test {int(keep_te.sum())} | "
+          f"training at {'full speed only' if args.no_live_aug else 'all three frame rates'}", flush=True)
 
-    model, history = train(x_tr, y_tr, x_va[keep_va], y_va[keep_va], len(classes), epochs=args.epochs, lr=args.lr,
+    # choose the best epoch by how well it does at full speed AND at a third of the speed
+    val_sets = [at[k]["val"][0][keep_va] for k in (1, 3)]
+    model, history = train(x_tr, y_tr, val_sets, y_va[keep_va], len(classes), epochs=args.epochs, lr=args.lr,
                            batch=args.batch, label_smoothing=args.label_smoothing, aug=not args.no_aug,
                            mirror=not args.no_mirror, seed=args.seed)
-    val = evaluate(model, x_va[keep_va], y_va[keep_va])
-    test = evaluate(model, x_te[keep_te], y_te[keep_te])
+    rates = {k: {"val": evaluate(model, at[k]["val"][0][keep_va], y_va[keep_va]),
+                 "test": evaluate(model, at[k]["test"][0][keep_te], y_te[keep_te])} for k in RATES}
     n_params = count_parameters(model)
-    print(f"\nBEST (chosen on validation)   val top-1 {val['top1']:.1%} top-5 {val['top5']:.1%}")
-    print(f"TEST  ({test['n']} videos)          top-1 {test['top1']:.1%} top-5 {test['top5']:.1%}")
+    print(f"\n{'frame rate':<24}{'val top-1':>10}{'val top-5':>10}{'TEST top-1':>12}{'TEST top-5':>12}")
+    for k, label in RATES.items():
+        v, t = rates[k]["val"], rates[k]["test"]
+        print(f"{label:<24}{v['top1']:>10.1%}{v['top5']:>10.1%}{t['top1']:>12.1%}{t['top5']:>12.1%}")
+    test = rates[1]["test"]
+    print(f"({test['n']} test videos; the live page runs at roughly the last two rows)")
     print(f"parameters {n_params:,} (about {n_params * 4 / 1e6:.1f} MB as float32)")
 
     args.out.mkdir(parents=True, exist_ok=True)
     torch.save({"state_dict": model.state_dict(), "classes": classes, "n_frames": N_FRAMES,
                 "n_features": N_SEQ_FEATURES}, args.out / f"{args.name}.pt")
     (args.out / f"{args.name}_metrics.json").write_text(json.dumps({
-        "date": str(date.today()), "val": val, "test": test, "parameters": n_params, "epochs": args.epochs,
-        "augmentation": not args.no_aug, "mirror": not args.no_mirror, "seed": args.seed,
+        "date": str(date.today()), "rates": {RATES[k]: v for k, v in rates.items()}, "parameters": n_params, "epochs": args.epochs,
+        "augmentation": not args.no_aug, "mirror": not args.no_mirror, "live_aug": not args.no_live_aug, "seed": args.seed,
         "label_smoothing": args.label_smoothing, "lr": args.lr, "batch": args.batch,
-        "train_videos": len(x_tr), "signs": len(classes), "history": history}, indent=1))
+        "train_videos": len(y_tr), "signs": len(classes), "history": history}, indent=1))
     print("saved to", args.out)
 
 

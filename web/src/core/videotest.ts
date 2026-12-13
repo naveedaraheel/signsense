@@ -18,6 +18,9 @@ export interface TestRecord {
   segments: number; // how many separate signs the segmenter found in the clip
   framesProcessed: number;
   seconds: number;
+  handFrames: number; // frames with a hand detected
+  activeFrames: number; // frames the segmenter counted as signing movement
+  maxMotion: number; // fastest wrist speed, shoulder-widths per second (the page needs 0.35 or more)
 }
 
 export interface TestSummary {
@@ -51,8 +54,8 @@ export function summarise(records: TestRecord[]): TestSummary {
 
 const csvCell = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 export function toCsv(records: TestRecord[]): string {
-  const head = ["file", "expected", "predicted", "rank", "segments", "frames_processed", "seconds"];
-  const rows = records.map((r) => [r.file, r.expected, r.predicted, r.rank, r.segments, r.framesProcessed, r.seconds.toFixed(1)]);
+  const head = ["file", "expected", "predicted", "rank", "segments", "frames_processed", "seconds", "hand_frames", "active_frames", "max_motion"];
+  const rows = records.map((r) => [r.file, r.expected, r.predicted, r.rank, r.segments, r.framesProcessed, r.seconds.toFixed(1), r.handFrames, r.activeFrames, r.maxMotion.toFixed(2)]);
   return [head, ...rows].map((row) => row.map(csvCell).join(",")).join("\n") + "\n";
 }
 
@@ -119,8 +122,10 @@ async function playAndCollect(o: RunOptions, file: File, blank: HTMLCanvasElemen
       };
       requestAnimationFrame(tick);
     });
+    const stats = { ...segmenter.stats }; // read before the empty closing frames are added
     const tail = flushSegment(segmenter, lastT);
     if (tail) segments.push(tail);
+    return { segments, frames, stats };
   } finally {
     video.pause();
     video.removeAttribute("src");
@@ -128,7 +133,6 @@ async function playAndCollect(o: RunOptions, file: File, blank: HTMLCanvasElemen
     URL.revokeObjectURL(url);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
-  return { segments, frames };
 }
 
 export async function runVideoTest(o: RunOptions): Promise<TestRecord[]> {
@@ -142,15 +146,16 @@ export async function runVideoTest(o: RunOptions): Promise<TestRecord[]> {
     const started = performance.now();
     let rec: TestRecord;
     try {
-      const { segments, frames } = await playAndCollect(o, file, blank);
+      const { segments, frames, stats } = await playAndCollect(o, file, blank);
       const { top } = await classifyLongest(o.classifier, segments);
       rec = {
         file: file.name, expected, predicted: top ? top[0].gloss : "(no sign found)", rank: top ? rankOf(top, expected) : 0,
         segments: segments.length, framesProcessed: frames, seconds: (performance.now() - started) / 1000,
+        handFrames: stats.handFrames, activeFrames: stats.activeFrames, maxMotion: stats.maxMotion,
       };
     } catch (e) {
       rec = { file: file.name, expected, predicted: `(error: ${e instanceof Error ? e.message : String(e)})`, rank: 0,
-        segments: 0, framesProcessed: 0, seconds: (performance.now() - started) / 1000 };
+        segments: 0, framesProcessed: 0, seconds: (performance.now() - started) / 1000, handFrames: 0, activeFrames: 0, maxMotion: 0 };
     }
     records.push(rec);
     o.onRecord(rec, records);

@@ -101,3 +101,15 @@ describe("Segmenter", () => {
     expect(seg.state).toBe("idle");
   });
 });
+
+describe("Segmenter diagnostics", () => {
+  it("counts hand frames, active frames and the fastest motion", () => {
+    const seg = new Segmenter();
+    run([...empty(4), ...waving(10), ...holding(6)], seg);
+    expect(seg.stats.frames).toBe(20);
+    expect(seg.stats.handFrames).toBe(16);
+    expect(seg.stats.activeFrames).toBeGreaterThanOrEqual(10);
+    expect(seg.stats.activeFrames).toBeLessThan(16); // the held frames are not active
+    expect(seg.stats.maxMotion).toBeGreaterThan(DEFAULT_SEGMENTER.motionThreshold);
+  });
+});
