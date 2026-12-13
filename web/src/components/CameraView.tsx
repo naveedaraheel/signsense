@@ -3,6 +3,10 @@ import { describeCameraError, isCameraSupported } from "../core/camera";
 import { drawFrame } from "../core/draw";
 import { Ema, FpsMeter } from "../core/fps";
 import { LandmarkEngine } from "../core/landmarks";
+import { Recogniser, loadClassifier, type ShownResult } from "../core/recogniser";
+import RecognitionPanel, { type ModelStatus } from "./RecognitionPanel";
+import VideoTestPanel from "./VideoTestPanel";
+import type { SignClassifier } from "../core/classifier";
 import {
   describeHands, lightingLabel, lightingStatus, meanLuminance, trackingAdvice,
   type Lighting,
@@ -24,12 +28,31 @@ export default function CameraView() {
   const rafRef = useRef(0);
   const runId = useRef(0); // lets a loop know it has been cancelled
   const faceOnRef = useRef(true);
+  const recRef = useRef<Recogniser | null>(null);
+  const clfRef = useRef<SignClassifier | null>(null);
 
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
   const [faceOn, setFaceOn] = useState(true);
   const [readout, setReadout] = useState<Readout>(EMPTY);
   const [delegate, setDelegate] = useState<string>("");
+  const [model, setModel] = useState<ModelStatus>({ kind: "idle" });
+  const [signing, setSigning] = useState(false);
+  const [results, setResults] = useState<ShownResult[]>([]);
+  const [testing, setTesting] = useState(false);
+
+  const getEngine = useCallback(() => {
+    if (!engineRef.current) {
+      const p = LandmarkEngine.create();
+      engineRef.current = p;
+      p.catch(() => { if (engineRef.current === p) engineRef.current = null; });
+    }
+    return engineRef.current;
+  }, []);
+  const getClassifier = useCallback(async () => {
+    if (!clfRef.current) clfRef.current = await loadClassifier();
+    return clfRef.current;
+  }, []);
 
   faceOnRef.current = faceOn;
 
@@ -41,6 +64,8 @@ export default function CameraView() {
     if (videoRef.current) videoRef.current.srcObject = null;
     const c = canvasRef.current;
     c?.getContext("2d")?.clearRect(0, 0, c.width, c.height);
+    recRef.current?.reset();
+    setSigning(false);
     setReadout(EMPTY);
     setPhase("idle");
   }, []);
@@ -53,6 +78,7 @@ export default function CameraView() {
     const probe = document.createElement("canvas");
     probe.width = 32; probe.height = 24;
     const probeCtx = probe.getContext("2d", { willReadFrequently: true })!;
+    const rec = recRef.current;
     const meter = new FpsMeter(30);
     const eh = new Ema(), ep = new Ema(), ef = new Ema(), ea = new Ema();
     let lastVideoTime = -1, lastUi = 0, lastLight = 0, lighting: Lighting = "ok";
@@ -68,6 +94,7 @@ export default function CameraView() {
       const faceWanted = faceOnRef.current;
       const result = engine.detect(video, faceWanted);
       drawFrame(ctx, result);
+      rec?.push(result, now);
       meter.tick(now);
       const t = result.timings; // null = model skipped this frame, so do not average it in
       if (t.hands !== null) eh.update(t.hands);
@@ -85,6 +112,7 @@ export default function CameraView() {
           hands: result.hands.length, pose: !!result.pose, face: !!result.face, fps: meter.fps, lighting,
           ms: { hands: eh.value, pose: ep.value, face: faceWanted ? ef.value : 0, frame: ea.value },
         });
+        setSigning(rec?.state === "signing");
         lastUi = now;
       }
     };
@@ -115,6 +143,26 @@ export default function CameraView() {
       return;
     }
 
+    if (!recRef.current) {
+      recRef.current = new Recogniser(
+        (r) => setResults((prev) => [r, ...prev].slice(0, 6)),
+        (e) => setModel({ kind: "error", message: `Recognition failed: ${e instanceof Error ? e.message : String(e)}` }),
+      );
+    }
+    if (!recRef.current.ready) { // load the sign model alongside the tracking models
+      setModel({ kind: "loading" });
+      getClassifier()
+        .then((c) => { recRef.current?.setClassifier(c); setModel({ kind: "ready" }); })
+        .catch((e: unknown) => {
+          const msg = e instanceof Error ? e.message : String(e);
+          setModel({ kind: "error", message: msg.includes("classes.json")
+            ? "The sign model file is missing from this site, so signs cannot be recognised yet."
+            : `The sign model could not be loaded: ${msg}` });
+        });
+    } else {
+      setModel({ kind: "ready" });
+    }
+
     setPhase("loading"); // the preview is already visible while the models download
     let engine: LandmarkEngine;
     try {
@@ -131,7 +179,7 @@ export default function CameraView() {
     setDelegate(engine.delegate);
     setPhase("running");
     runLoop(engine);
-  }, [runLoop, stop]);
+  }, [runLoop, stop, getClassifier]);
 
   useEffect(() => () => {
     stop();
@@ -168,7 +216,7 @@ export default function CameraView() {
       </div>
 
       <div className="controls">
-        <button type="button" className="btn btn--primary" onClick={active ? stop : start}>
+        <button type="button" className="btn btn--primary" onClick={active ? stop : start} disabled={testing}>
           {active ? "Stop camera" : "Start camera"}
         </button>
         <label className="check">
@@ -179,7 +227,9 @@ export default function CameraView() {
 
       {error && <p className="alert" role="alert">{error}</p>}
 
-      <div className="panel" aria-labelledby="tracking-heading">
+      <RecognitionPanel model={model} running={running} signing={signing} faceOn={faceOn} results={results} />
+
+      <div className="panel track" aria-labelledby="tracking-heading">
         <h3 id="tracking-heading">Tracking</h3>
         <p className={`advice ${running && advice !== "Tracking is working." ? "advice--warn" : ""}`} role="status">
           {running ? advice : "Start the camera to see tracking status."}
@@ -194,6 +244,9 @@ export default function CameraView() {
         </dl>
         {running && <p className="fine">Processing on your {delegate === "GPU" ? "graphics chip" : "processor"}. Video stays on this device.</p>}
       </div>
+
+      <VideoTestPanel videoRef={videoRef} canvasRef={canvasRef} getEngine={getEngine} getClassifier={getClassifier}
+        disabled={active} onBusy={setTesting} />
     </section>
   );
 }

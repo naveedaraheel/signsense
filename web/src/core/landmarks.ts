@@ -78,7 +78,7 @@ export class LandmarkEngine {
   }
 
   /** Process one video frame. `withFace=false` skips the face model to save time. */
-  detect(video: HTMLVideoElement, withFace: boolean): FrameLandmarks {
+  detect(video: HTMLVideoElement | HTMLCanvasElement, withFace: boolean): FrameLandmarks {
     const ts = Math.max(performance.now(), this.lastTs + 1); // MediaPipe needs increasing timestamps
     this.lastTs = ts;
     const frame = this.frame++;
@@ -104,6 +104,22 @@ export class LandmarkEngine {
       timings.face = performance.now() - t;
     }
     return { ...this.last, timings };
+  }
+
+  /**
+   * Forget the previous picture: run blank frames through every model (video mode tracks hands from
+   * frame to frame) and clear the cached results. Used between unrelated test videos.
+   */
+  reset(blank: HTMLCanvasElement): void {
+    for (let i = 0; i < 2; i++) {
+      const ts = Math.max(performance.now(), this.lastTs + 1);
+      this.lastTs = ts;
+      this.hands.detectForVideo(blank, ts);
+      this.pose.detectForVideo(blank, ts);
+      this.face.detectForVideo(blank, ts);
+    }
+    this.frame = 0;
+    this.last = { hands: [], handedness: [], pose: null, face: null };
   }
 
   close(): void {
