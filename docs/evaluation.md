@@ -90,3 +90,28 @@ validation scores at 25 and 8 fps. Evaluated at all three rates on the 302 test 
 - The CSV did not record which model was loaded; it now does (classes.json carries the model name and export date).
 - Fix: on a tracker error the page now rebuilds the tracker (video test: retries the clip once; live camera: restarts
   and shows a notice). Without this, one error would have disabled recognition until the page was reloaded.
+
+## Full in-browser run, 150 test clips (14 Dec 2026)
+Model: cnn_live (exported 2026-12-14). Chrome on an HP EliteBook 840 G6, clips played at normal speed through the
+live pipeline (tracking at roughly 10 to 12 frames per second -> sign detection -> ONNX model). Clips drawn at random
+from the held-out test split (seed 1). Run time 7.4 minutes (median 2.7 s per clip, first clip 14 s warm-up).
+
+| | Clips | Top-1 | Top-5 |
+|---|---|---|---|
+| All clips (a missed sign counts as wrong) | 150 | 35.3% (+/-8) | 64.7% (+/-8) |
+| Clips where a sign was detected | 144 | 37% | 67% |
+| Python, same model, 8 to 12 fps, all test videos | 302 | 40.4 to 41.7% | 67.2 to 67.9% |
+
+- The browser result is inside the margin of the Python measurements, so the live pipeline agrees with training.
+- Segmentation: exactly one sign in 142 clips, two in 2, none in 6. Of the six: one tracker crash (LINE__33335.mp4,
+  which crashes MediaPipe's hand tracker on every attempt, even on a freshly built tracker), one clip that produced a
+  single frame (BABY__69217), and four clips (ANGRY, GO, OPEN, TALK) where hands were visible throughout but only
+  4 to 6 frames counted as movement. The segmenter needs a hand to be moving, so slow or held signs can be missed.
+  Known limitation, to revisit with real users rather than tuning on these clips.
+- Short clips (under 20 frames processed, 33 clips): 27% / 52%. Longer clips (117): 38% / 68%. Margin about +/-15 for the
+  short group, so this is only a hint.
+- Paired comparison, same 60 clips as the first browser run: old model 28% / 47%, cnn_live 42% / 73%. cnn_live got 12
+  clips right that the old model missed and lost 4 (exact sign test, two-sided p about 0.08: suggestive, not conclusive).
+  Two fewer clips with no sign found also contributed (segmentation varies between runs on identical clips).
+- Known threats to validity: about 99% of test clips come from signers also in training; the clips are WLASL videos,
+  not webcam footage from new signers, which the usability study must cover; one run, one seed.
