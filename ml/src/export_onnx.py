@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -74,6 +75,7 @@ def main() -> None:
     print(f"exported with the {how}: {path} ({mb:.2f} MB) -> {'OK' if mb < MAX_MB else 'TOO BIG'} (limit {MAX_MB:.0f} MB)")
 
     (args.out / "classes.json").write_text(json.dumps({
+        "name": args.name, "exported": date.today().isoformat(),
         "classes": ckpt["classes"], "n_frames": N_FRAMES, "n_features": N_SEQ_FEATURES,
         "input": "landmarks", "output": "logits"}, indent=1), encoding="utf-8")
 

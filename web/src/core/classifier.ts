@@ -13,6 +13,9 @@ export const ORT_WASM_PATHS = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${OR
 
 /** What ml/src/export_onnx.py writes to classes.json. */
 export interface ModelInfo {
+  /** Which trained model this is (written by ml/src/export_onnx.py). */
+  name?: string;
+  exported?: string;
   classes: string[];
   n_frames: number;
   n_features: number;
@@ -44,6 +47,11 @@ export function topK(probs: ArrayLike<number>, classes: string[], k = 5): SignCa
 
 export class SignClassifier {
   private constructor(private readonly session: ort.InferenceSession, private readonly info: ModelInfo) {}
+
+  /** Which model is loaded, for labelling test results. */
+  get label(): string {
+    return `${this.info.name ?? "unknown model"} (exported ${this.info.exported ?? "date unknown"})`;
+  }
 
   /** `model` is a URL or the file's bytes. `wasmPaths` tells the runtime where its .wasm files are. */
   static async load(model: string | Uint8Array, info: ModelInfo, wasmPaths?: string): Promise<SignClassifier> {

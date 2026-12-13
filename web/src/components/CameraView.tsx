@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { describeCameraError, isCameraSupported } from "../core/camera";
 import { drawFrame } from "../core/draw";
 import { Ema, FpsMeter } from "../core/fps";
-import { LandmarkEngine } from "../core/landmarks";
+import { LandmarkEngine, type FrameLandmarks } from "../core/landmarks";
 import { Recogniser, loadClassifier, type ShownResult } from "../core/recogniser";
 import RecognitionPanel, { type ModelStatus } from "./RecognitionPanel";
 import VideoTestPanel from "./VideoTestPanel";
@@ -40,6 +40,7 @@ export default function CameraView() {
   const [signing, setSigning] = useState(false);
   const [results, setResults] = useState<ShownResult[]>([]);
   const [testing, setTesting] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const getEngine = useCallback(() => {
     if (!engineRef.current) {
@@ -49,6 +50,13 @@ export default function CameraView() {
     }
     return engineRef.current;
   }, []);
+  /** Closes the tracker and builds a fresh one. MediaPipe cannot recover from some internal errors. */
+  const renewEngine = useCallback(async () => {
+    const old = engineRef.current;
+    engineRef.current = null;
+    try { (await old)?.close(); } catch { /* it was already broken */ }
+    return getEngine();
+  }, [getEngine]);
   const getClassifier = useCallback(async () => {
     if (!clfRef.current) clfRef.current = await loadClassifier();
     return clfRef.current;
@@ -66,11 +74,14 @@ export default function CameraView() {
     c?.getContext("2d")?.clearRect(0, 0, c.width, c.height);
     recRef.current?.reset();
     setSigning(false);
+    setNotice(null);
     setReadout(EMPTY);
     setPhase("idle");
   }, []);
 
-  const runLoop = useCallback((engine: LandmarkEngine) => {
+  const runLoop = useCallback((first: LandmarkEngine) => {
+    let engine = first;
+    let recovering = false;
     const id = ++runId.current;
     const video = videoRef.current!;
     const canvas = canvasRef.current!;
@@ -92,7 +103,20 @@ export default function CameraView() {
 
       const now = performance.now();
       const faceWanted = faceOnRef.current;
-      const result = engine.detect(video, faceWanted);
+      if (recovering) return;
+      let result: FrameLandmarks;
+      try {
+        result = engine.detect(video, faceWanted);
+      } catch {
+        // an internal tracker error: build a new tracker instead of leaving recognition dead
+        recovering = true;
+        rec?.reset();
+        setNotice("The tracker hit an error and is restarting. Keep going in a moment.");
+        renewEngine()
+          .then((fresh) => { engine = fresh; recovering = false; setNotice(null); })
+          .catch(() => setError("The tracker stopped and could not restart. Reload the page."));
+        return;
+      }
       drawFrame(ctx, result);
       rec?.push(result, now);
       meter.tick(now);
@@ -117,7 +141,7 @@ export default function CameraView() {
       }
     };
     rafRef.current = requestAnimationFrame(frame);
-  }, []);
+  }, [renewEngine]);
 
   const start = useCallback(async () => {
     setError(null);
@@ -226,6 +250,7 @@ export default function CameraView() {
       </div>
 
       {error && <p className="alert" role="alert">{error}</p>}
+      {notice && <p className="advice advice--warn" role="status">{notice}</p>}
 
       <RecognitionPanel model={model} running={running} signing={signing} faceOn={faceOn} results={results} />
 
@@ -245,7 +270,7 @@ export default function CameraView() {
         {running && <p className="fine">Processing on your {delegate === "GPU" ? "graphics chip" : "processor"}. Video stays on this device.</p>}
       </div>
 
-      <VideoTestPanel videoRef={videoRef} canvasRef={canvasRef} getEngine={getEngine} getClassifier={getClassifier}
+      <VideoTestPanel videoRef={videoRef} canvasRef={canvasRef} getEngine={getEngine} renewEngine={renewEngine} getClassifier={getClassifier}
         disabled={active} onBusy={setTesting} />
     </section>
   );

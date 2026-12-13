@@ -54,3 +54,39 @@ Live browser tracking ran at 9 to 11 frames/s on an HP EliteBook 840 G6 (target 
 - The first clip took 42 s (start-up cost); later clips took about 3 s.
 - With 60 clips the margin is about +/-11 to 13 points, so only the large differences above are meaningful.
 - Next: train with frame-rate variants (25, 12 and 8 fps) and evaluate at those rates on all 302 test videos.
+
+## Training at live frame rates (13 Dec 2026)
+Each training clip is also prepared with every 2nd and every 3rd frame kept (about 12 and 8 fps, the speed
+the browser tracks at), one version picked at random per sample. The best epoch is chosen by the mean of the
+validation scores at 25 and 8 fps. Evaluated at all three rates on the 302 test videos (one run each, seed 42).
+
+| Model | Rate | Val top-1 | Val top-5 | Test top-1 | Test top-5 |
+|---|---|---|---|---|---|
+| Trained at 3 rates (cnn_live) | 25 fps | 40.2% | 72.5% | 43.4% | 68.5% |
+| | ~12 fps | 41.2% | 71.5% | 41.7% | 67.9% |
+| | ~8 fps | 39.2% | 71.1% | 40.4% | 67.2% |
+| Full speed only (cnn_fullspeed) | 25 fps | 40.2% | 71.8% | 37.1% | 72.2% |
+| | ~12 fps | 38.1% | 70.8% | 37.1% | 69.2% |
+| | ~8 fps | 37.8% | 68.0% | 34.1% | 67.5% |
+
+- cnn_live was chosen on the validation scores (equal or better in all six cells), not on test.
+- Top-1 is 5 to 6 points higher at every rate, including full speed, so part of the gain is more varied training
+  data rather than frame-rate robustness alone. Top-5 is unchanged within the noise.
+- Single runs are noisy (about +/-5 points at 302 clips). The first baseline run of the old recipe scored 65.6% top-5
+  and this one 72.2%: only the rule for picking the best epoch changed. Repeat with several seeds before claiming
+  a small difference.
+- Thinning clips to about 8 fps cost the full-speed model only about 3 points of top-1 here. That does not explain
+  the larger browser gap on short clips (14% vs 36%), which has other causes still to be measured.
+
+## First 150-clip browser run: tracker crash (13 Dec 2026)
+- The run processed clips 1 to 73 normally. At clip 74 (LINE__33335.mp4) MediaPipe's hand tracker raised an internal
+  error ("ROI width and height must be > 0") and stayed broken, so clips 74 to 150 returned no frames. The reported
+  17% / 32% over 150 clips is therefore not a measure of accuracy; 77 of the 79 "no sign found" clips are this crash.
+- Clips 1 to 73 (alphabetical A to L, 73 clips, margin about +/-11): top-1 36%, top-5 66%. Where a sign was found
+  (71 clips): 37% and 68%. This matches Python (37.1% / 65.6% first model; 43.4% / 68.5% at full speed for the
+  retrained model), so the browser pipeline agrees with training when the tracker does not crash.
+- On the 23 clips processed in both browser runs (old model vs new model), top-1 35% -> 48% and top-5 48% -> 70%
+  (new model won 5 clips, old won 2): same direction as Python but too few clips to be conclusive.
+- The CSV did not record which model was loaded; it now does (classes.json carries the model name and export date).
+- Fix: on a tracker error the page now rebuilds the tracker (video test: retries the clip once; live camera: restarts
+  and shows a notice). Without this, one error would have disabled recognition until the page was reloaded.

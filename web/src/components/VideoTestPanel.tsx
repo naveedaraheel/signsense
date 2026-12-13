@@ -10,6 +10,7 @@ interface Props {
   videoRef: RefObject<HTMLVideoElement>;
   canvasRef: RefObject<HTMLCanvasElement>;
   getEngine: () => Promise<LandmarkEngine>;
+  renewEngine: () => Promise<LandmarkEngine>;
   getClassifier: () => Promise<SignClassifier>;
   /** True while the live camera is on (the test needs the video area for itself). */
   disabled: boolean;
@@ -19,11 +20,12 @@ interface Props {
 const pretty = (g: string) => g.toLowerCase().replace(/_/g, " ");
 const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
 
-export default function VideoTestPanel({ videoRef, canvasRef, getEngine, getClassifier, disabled, onBusy }: Props) {
+export default function VideoTestPanel({ videoRef, canvasRef, getEngine, renewEngine, getClassifier, disabled, onBusy }: Props) {
   const [files, setFiles] = useState<File[]>([]);
   const [records, setRecords] = useState<TestRecord[]>([]);
   const [running, setRunning] = useState(false);
   const [message, setMessage] = useState("");
+  const [modelLabel, setModelLabel] = useState("");
   const abort = useRef<AbortController | null>(null);
 
   const summary = summarise(records);
@@ -37,9 +39,10 @@ export default function VideoTestPanel({ videoRef, canvasRef, getEngine, getClas
     try {
       setMessage("Loading the tracking and sign models…");
       const [engine, classifier] = await Promise.all([getEngine(), getClassifier()]);
+      setModelLabel(classifier.label);
       setMessage("");
       await runVideoTest({
-        files, video: videoRef.current, canvas: canvasRef.current, engine, classifier, signal: abort.current.signal,
+        files, video: videoRef.current, canvas: canvasRef.current, engine, renewEngine, classifier, signal: abort.current.signal,
         onRecord: (_r, all) => { setRecords([...all]); setMessage(`Tested ${all.length} of ${files.length}…`); },
       });
       setMessage(abort.current.signal.aborted ? "Stopped." : "Finished.");
@@ -52,7 +55,7 @@ export default function VideoTestPanel({ videoRef, canvasRef, getEngine, getClas
   }
 
   function download() {
-    const url = URL.createObjectURL(new Blob([toCsv(records)], { type: "text/csv" }));
+    const url = URL.createObjectURL(new Blob([toCsv(records, modelLabel)], { type: "text/csv" }));
     const a = document.createElement("a");
     a.href = url;
     a.download = "browser_test_results.csv";
@@ -88,7 +91,9 @@ export default function VideoTestPanel({ videoRef, canvasRef, getEngine, getClas
             <strong>{summary.n}</strong> clips: first guess right <strong>{pct(summary.top1)}</strong> (±{(summary.ci1 * 100).toFixed(0)}),
             right sign in the top five <strong>{pct(summary.top5)}</strong> (±{(summary.ci5 * 100).toFixed(0)}).
             {summary.noSign > 0 && ` No sign was found in ${summary.noSign}.`}
+            {summary.errors > 0 && ` The tracker could not process ${summary.errors} (see the table).`}
           </p>
+          <p className="fine">Model tested: {modelLabel}.</p>
           <p className="fine">
             For comparison, Python scored {PYTHON_RESULT.top1}% and {PYTHON_RESULT.top5}% on all {PYTHON_RESULT.videos} test videos.
             With few clips the margin (±, about 95% sure) is wide: do not read small differences as real.

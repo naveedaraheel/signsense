@@ -21,6 +21,7 @@ export interface TestRecord {
   handFrames: number; // frames with a hand detected
   activeFrames: number; // frames the segmenter counted as signing movement
   maxMotion: number; // fastest wrist speed, shoulder-widths per second (the page needs 0.35 or more)
+  retried: boolean; // the tracker hit an error on this clip and was rebuilt (then the clip was tried again)
 }
 
 export interface TestSummary {
@@ -28,6 +29,7 @@ export interface TestSummary {
   top1: number; // fraction
   top5: number;
   noSign: number; // clips where no sign was found or the video would not play
+  errors: number; // clips the tracker could not process even after being rebuilt
   ci1: number; // +/- half-width of an approximate 95% interval, as a fraction
   ci5: number;
 }
@@ -49,14 +51,24 @@ export function summarise(records: TestRecord[]): TestSummary {
   const n = records.length;
   const top1 = n ? records.filter((r) => r.rank === 1).length / n : 0;
   const top5 = n ? records.filter((r) => r.rank >= 1).length / n : 0;
-  return { n, top1, top5, noSign: records.filter((r) => r.segments === 0).length, ci1: half(top1, n), ci5: half(top5, n) };
+  return {
+    n, top1, top5, noSign: records.filter((r) => r.segments === 0).length,
+    errors: records.filter((r) => r.predicted.startsWith("(tracker error")).length,
+    ci1: half(top1, n), ci5: half(top5, n),
+  };
 }
 
 const csvCell = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-export function toCsv(records: TestRecord[]): string {
-  const head = ["file", "expected", "predicted", "rank", "segments", "frames_processed", "seconds", "hand_frames", "active_frames", "max_motion"];
-  const rows = records.map((r) => [r.file, r.expected, r.predicted, r.rank, r.segments, r.framesProcessed, r.seconds.toFixed(1), r.handFrames, r.activeFrames, r.maxMotion.toFixed(2)]);
+export function toCsv(records: TestRecord[], model = ""): string {
+  const head = ["file", "expected", "predicted", "rank", "segments", "frames_processed", "seconds", "hand_frames", "active_frames", "max_motion", "retried", "model"];
+  const rows = records.map((r) => [r.file, r.expected, r.predicted, r.rank, r.segments, r.framesProcessed, r.seconds.toFixed(1), r.handFrames, r.activeFrames, r.maxMotion.toFixed(2), r.retried ? 1 : 0, model]);
   return [head, ...rows].map((row) => row.map(csvCell).join(",")).join("\n") + "\n";
+}
+
+/** Short, readable version of a tracker error (MediaPipe's own messages run to many lines). */
+export function describeTrackerError(e: unknown): string {
+  const msg = (e instanceof Error ? e.message : String(e)).replace(/\s+/g, " ").trim();
+  return msg.length > 140 ? `${msg.slice(0, 140)}…` : msg;
 }
 
 const BLANK: PackedFrame = { hands: [null, null], pose: null, face: null };
@@ -83,42 +95,58 @@ export interface RunOptions {
   video: HTMLVideoElement;
   canvas: HTMLCanvasElement;
   engine: LandmarkEngine;
+  /** Closes the tracker and builds a fresh one (MediaPipe cannot recover from some internal errors). */
+  renewEngine: () => Promise<LandmarkEngine>;
   classifier: SignClassifier;
   signal: AbortSignal;
   onRecord: (record: TestRecord, all: TestRecord[]) => void;
 }
 
-async function playAndCollect(o: RunOptions, file: File, blank: HTMLCanvasElement) {
-  const { video, canvas, engine } = o;
+async function playAndCollect(o: RunOptions, engine: LandmarkEngine, file: File, blank: HTMLCanvasElement) {
+  const { video, canvas } = o;
   const ctx = canvas.getContext("2d")!;
   const segmenter = new Segmenter();
   const segments: Segment[] = [];
   let frames = 0, lastT = 0, lastVideoTime = -1;
 
-  engine.reset(blank);
   const url = URL.createObjectURL(file);
   try {
     video.srcObject = null;
     video.src = url;
     video.muted = true;
     video.loop = false;
+    await new Promise<void>((resolve, reject) => {
+      video.addEventListener("loadedmetadata", () => resolve(), { once: true });
+      video.addEventListener("error", () => reject(new Error("the video could not be opened")), { once: true });
+    });
+    // blank frames the same size as this clip, so the trackers forget the previous clip without a size jump
+    blank.width = video.videoWidth || 64;
+    blank.height = video.videoHeight || 48;
+    blank.getContext("2d")!.fillRect(0, 0, blank.width, blank.height);
+    engine.reset(blank);
     let done = false;
     video.addEventListener("ended", () => { done = true; }, { once: true });
     await video.play();
-    await new Promise<void>((resolve) => {
+    await new Promise<void>((resolve, reject) => {
       const tick = () => {
         if (done || o.signal.aborted) { resolve(); return; }
+        try {
+          if (video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+            lastVideoTime = video.currentTime;
+            if (canvas.width !== video.videoWidth) { canvas.width = video.videoWidth; canvas.height = video.videoHeight; }
+            const t = performance.now();
+            const result = engine.detect(video, true); // the model was trained with the face, so it stays on
+            drawFrame(ctx, result);
+            const seg = segmenter.push(packFrame(result), t);
+            if (seg) segments.push(seg);
+            frames++;
+            lastT = t;
+          }
+        } catch (e) {
+          reject(e);
+          return;
+        }
         requestAnimationFrame(tick);
-        if (video.readyState < 2 || video.currentTime === lastVideoTime) return;
-        lastVideoTime = video.currentTime;
-        if (canvas.width !== video.videoWidth) { canvas.width = video.videoWidth; canvas.height = video.videoHeight; }
-        const t = performance.now();
-        const result = engine.detect(video, true); // the model was trained with the face, so it stays on
-        drawFrame(ctx, result);
-        const seg = segmenter.push(packFrame(result), t);
-        if (seg) segments.push(seg);
-        frames++;
-        lastT = t;
       };
       requestAnimationFrame(tick);
     });
@@ -138,24 +166,39 @@ async function playAndCollect(o: RunOptions, file: File, blank: HTMLCanvasElemen
 export async function runVideoTest(o: RunOptions): Promise<TestRecord[]> {
   const records: TestRecord[] = [];
   const blank = document.createElement("canvas");
-  blank.width = 64; blank.height = 48;
-  blank.getContext("2d")!.fillRect(0, 0, 64, 48); // black picture
+  let engine = o.engine;
   for (const file of o.files) {
     if (o.signal.aborted) break;
     const expected = parseExpected(file.name) ?? "?";
     const started = performance.now();
     let rec: TestRecord;
+    let retried = false;
     try {
-      const { segments, frames, stats } = await playAndCollect(o, file, blank);
+      let played;
+      try {
+        played = await playAndCollect(o, engine, file, blank);
+      } catch (first) {
+        // a tracker error leaves MediaPipe unusable: build a new tracker and try this clip once more
+        retried = true;
+        engine = await o.renewEngine();
+        try {
+          played = await playAndCollect(o, engine, file, blank);
+        } catch (second) {
+          engine = await o.renewEngine().catch(() => engine);
+          throw new Error(`tracker error: ${describeTrackerError(second ?? first)}`);
+        }
+      }
+      const { segments, frames, stats } = played;
       const { top } = await classifyLongest(o.classifier, segments);
       rec = {
         file: file.name, expected, predicted: top ? top[0].gloss : "(no sign found)", rank: top ? rankOf(top, expected) : 0,
         segments: segments.length, framesProcessed: frames, seconds: (performance.now() - started) / 1000,
-        handFrames: stats.handFrames, activeFrames: stats.activeFrames, maxMotion: stats.maxMotion,
+        handFrames: stats.handFrames, activeFrames: stats.activeFrames, maxMotion: stats.maxMotion, retried,
       };
     } catch (e) {
-      rec = { file: file.name, expected, predicted: `(error: ${e instanceof Error ? e.message : String(e)})`, rank: 0,
-        segments: 0, framesProcessed: 0, seconds: (performance.now() - started) / 1000, handFrames: 0, activeFrames: 0, maxMotion: 0 };
+      const msg = e instanceof Error ? e.message : String(e);
+      rec = { file: file.name, expected, predicted: msg.startsWith("tracker error") ? `(${msg})` : `(error: ${describeTrackerError(e)})`, rank: 0,
+        segments: 0, framesProcessed: 0, seconds: (performance.now() - started) / 1000, handFrames: 0, activeFrames: 0, maxMotion: 0, retried };
     }
     records.push(rec);
     o.onRecord(rec, records);

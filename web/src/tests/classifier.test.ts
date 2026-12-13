@@ -45,6 +45,12 @@ describe("SignClassifier with the real ONNX runtime and a tiny known model", () 
     expect(r.inferenceMs).toBeGreaterThanOrEqual(0);
   });
 
+  it("says which model is loaded", async () => {
+    expect((await SignClassifier.load(bytes, info)).label).toBe("unknown model (exported date unknown)");
+    expect((await SignClassifier.load(bytes, { ...info, name: "cnn_live", exported: "2026-12-13" })).label)
+      .toBe("cnn_live (exported 2026-12-13)");
+  });
+
   it("ranks the largest score first", async () => {
     const clf = await SignClassifier.load(bytes, info);
     const r = await clf.classifySequence(input(), 5);

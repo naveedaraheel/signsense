@@ -1,4 +1,6 @@
 {
+ "name": "cnn_live",
+ "exported": "2026-12-14",
  "classes": [
   "ADDRESS",
   "AFTER",
