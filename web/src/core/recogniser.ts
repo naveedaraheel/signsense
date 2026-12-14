@@ -3,6 +3,7 @@
  * frames in -> segmenter -> classifier -> a result per sign (FR-4, FR-5).
  */
 import { SignClassifier, ORT_WASM_PATHS, type ModelInfo, type TimedResult } from "./classifier";
+import { ContextModel, type ContextData } from "./context";
 import { packFrame, type RawFrame } from "./features";
 import { Segmenter, type Segment, type SegmenterConfig, type SegmenterState } from "./segmenter";
 
@@ -50,6 +51,13 @@ export class Recogniser {
       }
     });
   }
+}
+
+/** Downloads the context data (setting words, sentence statistics, phrase library). Browser only. */
+export async function loadContext(base: string = import.meta.env.BASE_URL): Promise<ContextModel> {
+  const res = await fetch(`${base}models/context.json`);
+  if (!res.ok) throw new Error(`context.json was not found (HTTP ${res.status})`);
+  return new ContextModel((await res.json()) as ContextData);
 }
 
 /** Downloads the model and its class list from the site's own /models folder (browser only). */

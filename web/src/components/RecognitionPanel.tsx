@@ -1,10 +1,16 @@
+import { useMemo } from "react";
+import type { ContextModel } from "../core/context";
 import type { ShownResult } from "../core/recogniser";
+import { glossesToEnglish } from "../core/translate";
+import type { Scenario, SignCandidate } from "../types";
 
 export type ModelStatus = { kind: "idle" } | { kind: "loading" } | { kind: "ready" } | { kind: "error"; message: string };
 
-/** Measured on the test split (docs/evaluation.md, 12 Dec 2026). Update when the model is retrained. */
+/** Measured on the test split (docs/evaluation.md). Update when the model is retrained. */
 export const MODEL_ACCURACY = { top1: 0.371, top5: 0.656 };
 const LATENCY_TARGET_MS = 1000; // NFR-1
+
+export const SCENARIO_LABELS: Record<Scenario, string> = { general: "General", clinic: "Clinic or hospital", bank: "Bank" };
 
 const pretty = (gloss: string) => gloss.toLowerCase().replace(/_/g, " ");
 const pct = (p: number) => `${Math.round(p * 100)}%`;
@@ -15,51 +21,126 @@ interface Props {
   signing: boolean;
   faceOn: boolean;
   results: ShownResult[];
+  context: ContextModel | null;
+  scenario: Scenario;
+  onScenario: (s: Scenario) => void;
+  useContext: boolean;
+  onUseContext: (on: boolean) => void;
+  sentence: string[];
+  /** `end` time of the result the user has already dealt with (confirmed or skipped). */
+  handledEnd: number | null;
+  onConfirm: (gloss: string) => void;
+  onSkip: () => void;
+  onUndo: () => void;
+  onClear: () => void;
 }
 
-export default function RecognitionPanel({ model, running, signing, faceOn, results }: Props) {
-  const latest = results[0];
+function speak(text: string) {
+  if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  window.speechSynthesis.speak(u);
+}
+
+export default function RecognitionPanel(p: Props) {
+  const latest = p.results[0];
+  const pending = latest && latest.end !== p.handledEnd ? latest : null;
+  const prev = p.sentence.length ? p.sentence[p.sentence.length - 1] : null;
+  const contextOn = p.useContext && p.context !== null;
+
+  const shown = useMemo<{ top: SignCandidate[]; reordered: boolean } | null>(() => {
+    if (!pending) return null;
+    if (!contextOn) return { top: pending.topK, reordered: false };
+    const top = p.context!.top(p.scenario, pending.probs, pending.classes, prev, 5);
+    return { top, reordered: top[0].gloss !== pending.topK[0].gloss };
+  }, [pending, contextOn, p.context, p.scenario, prev]);
+
+  const english = useMemo(
+    () => glossesToEnglish(p.sentence, p.context ? p.context.allPhrases() : []),
+    [p.sentence, p.context],
+  );
+  const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+
   let status: string;
-  if (model.kind === "error") status = model.message;
-  else if (model.kind === "loading") status = "Loading the sign model (about 3 MB)…";
-  else if (!running) status = model.kind === "ready" ? "Ready. Press Start camera." : "Start the camera to begin.";
-  else if (model.kind !== "ready") status = "Waiting for the sign model…";
-  else if (signing) status = "Signing detected…";
-  else status = results.length ? "Waiting for the next sign. Pause with your hands down after each word." : "Sign one word, then pause with your hands down.";
+  if (p.model.kind === "error") status = p.model.message;
+  else if (p.model.kind === "loading") status = "Loading the sign model (about 3 MB)…";
+  else if (!p.running) status = p.model.kind === "ready" ? "Ready. Press Start camera." : "Start the camera to begin.";
+  else if (p.model.kind !== "ready") status = "Waiting for the sign model…";
+  else if (p.signing) status = "Signing detected…";
+  else if (pending) status = "Tap the word you signed, or choose “None of these”.";
+  else status = p.sentence.length ? "Sign the next word, then pause with your hands down." : "Sign one word, then pause with your hands down.";
 
   return (
     <div className="panel recog" aria-labelledby="recog-heading">
       <h3 id="recog-heading">Recognised sign</h3>
-      <p className={`advice ${model.kind === "error" ? "advice--warn" : ""}`} role="status" aria-live="polite">{status}</p>
-      {running && !faceOn && <p className="advice advice--warn">Face tracking is off. The model was trained with it, so results will be less accurate.</p>}
 
-      {latest && (
+      <fieldset className="setting">
+        <legend>Setting</legend>
+        {(Object.keys(SCENARIO_LABELS) as Scenario[]).map((s) => (
+          <label key={s} className="radio">
+            <input type="radio" name="scenario" value={s} checked={p.scenario === s} onChange={() => p.onScenario(s)} />
+            {SCENARIO_LABELS[s]}
+          </label>
+        ))}
+      </fieldset>
+      <label className="check check--small">
+        <input type="checkbox" checked={p.useContext} onChange={(e) => p.onUseContext(e.target.checked)} disabled={p.context === null} />
+        Use the setting and the previous word to re-order guesses
+      </label>
+      {p.context === null && <p className="fine">Context data is not available, so guesses show the model’s own order.</p>}
+
+      <p className={`advice ${p.model.kind === "error" ? "advice--warn" : ""}`} role="status" aria-live="polite">{status}</p>
+      {p.running && !p.faceOn && <p className="advice advice--warn">Face tracking is off. The model was trained with it, so results will be less accurate.</p>}
+
+      {pending && shown && (
         <>
-          <p className="best" aria-live="polite">
-            <span className="best-word">{pretty(latest.topK[0].gloss)}</span>
-            <span className="best-pct">{pct(latest.topK[0].prob)}</span>
-          </p>
-          <ol className="cands" aria-label="Top five guesses">
-            {latest.topK.map((c) => (
+          <ol className="cands" aria-label="Guesses, best first">
+            {shown.top.map((c, i) => (
               <li key={c.gloss}>
-                <span className="cand-name">{pretty(c.gloss)}</span>
-                <span className="bar" aria-hidden="true"><span style={{ width: pct(c.prob) }} /></span>
-                <span className="cand-pct">{pct(c.prob)}</span>
+                <button type="button" className={`cand ${i === 0 ? "cand--best" : ""}`} onClick={() => p.onConfirm(c.gloss)}
+                  aria-label={`Confirm ${pretty(c.gloss)}, ${pct(c.prob)}`}>
+                  <span className="cand-name">{pretty(c.gloss)}</span>
+                  <span className="bar" aria-hidden="true"><span style={{ width: pct(c.prob) }} /></span>
+                  <span className="cand-pct">{pct(c.prob)}</span>
+                </button>
               </li>
             ))}
           </ol>
-          <p className={`fine ${latest.latencyMs > LATENCY_TARGET_MS ? "fine--warn" : ""}`}>
-            Ready {Math.round(latest.latencyMs)} ms after the sign ended (target: under {LATENCY_TARGET_MS} ms).
-            Sign length: {latest.frames} frames.
-          </p>
-          {results.length > 1 && (
-            <p className="fine">Earlier: {results.slice(1, 6).map((r) => pretty(r.topK[0].gloss)).join(", ")}</p>
+          <button type="button" className="btn btn--small" onClick={p.onSkip}>None of these</button>
+          {contextOn && (
+            <p className="fine">
+              Ordered using the {SCENARIO_LABELS[p.scenario].toLowerCase()} setting{prev ? ` and the previous word “${pretty(prev)}”` : ""}.
+              {shown.reordered && ` Without context the first guess would have been “${pretty(pending.topK[0].gloss)}”.`}
+            </p>
           )}
+          <p className={`fine ${pending.latencyMs > LATENCY_TARGET_MS ? "fine--warn" : ""}`}>
+            Ready {Math.round(pending.latencyMs)} ms after the sign ended (target: under {LATENCY_TARGET_MS} ms).
+          </p>
         </>
       )}
+
+      <div className="sentence">
+        <h4>Sentence</h4>
+        <p className="sentence-words" aria-live="polite">
+          {p.sentence.length ? p.sentence.map(pretty).join(" · ") : "Confirm words to build a sentence."}
+        </p>
+        {english.text && (
+          <p className="sentence-en" aria-live="polite">
+            {english.text}
+            {!english.exact && <span className="fine"> (word by word, not a known phrase)</span>}
+          </p>
+        )}
+        <div className="controls">
+          <button type="button" className="btn btn--small" onClick={() => speak(english.text)} disabled={!canSpeak || !english.text}>Speak</button>
+          <button type="button" className="btn btn--small" onClick={p.onUndo} disabled={p.sentence.length === 0}>Undo last word</button>
+          <button type="button" className="btn btn--small" onClick={p.onClear} disabled={p.sentence.length === 0 && !pending}>Clear</button>
+        </div>
+      </div>
+
       <p className="fine">
         In testing, the top guess was right about {Math.round(MODEL_ACCURACY.top1 * 10)} times in 10, and the right sign was
-        among the top five about {Math.round(MODEL_ACCURACY.top5 * 10)} times in 10. Check the other options before relying on a result.
+        among the top five about {Math.round(MODEL_ACCURACY.top5 * 10)} times in 10. Check the options before confirming.
       </p>
     </div>
   );

@@ -3,7 +3,9 @@ import { describeCameraError, isCameraSupported } from "../core/camera";
 import { drawFrame } from "../core/draw";
 import { Ema, FpsMeter } from "../core/fps";
 import { LandmarkEngine, type FrameLandmarks } from "../core/landmarks";
-import { Recogniser, loadClassifier, type ShownResult } from "../core/recogniser";
+import type { ContextModel } from "../core/context";
+import { Recogniser, loadClassifier, loadContext, type ShownResult } from "../core/recogniser";
+import type { Scenario } from "../types";
 import RecognitionPanel, { type ModelStatus } from "./RecognitionPanel";
 import VideoTestPanel from "./VideoTestPanel";
 import type { SignClassifier } from "../core/classifier";
@@ -41,6 +43,12 @@ export default function CameraView() {
   const [results, setResults] = useState<ShownResult[]>([]);
   const [testing, setTesting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [context, setContext] = useState<ContextModel | null>(null);
+  const [scenario, setScenario] = useState<Scenario>("general");
+  const [useContext, setUseContext] = useState(true);
+  const [sentence, setSentence] = useState<string[]>([]);
+  const [handledEnd, setHandledEnd] = useState<number | null>(null);
+  const latestEnd = results[0]?.end ?? null;
 
   const getEngine = useCallback(() => {
     if (!engineRef.current) {
@@ -173,6 +181,7 @@ export default function CameraView() {
         (e) => setModel({ kind: "error", message: `Recognition failed: ${e instanceof Error ? e.message : String(e)}` }),
       );
     }
+    if (!context) loadContext().then(setContext).catch(() => setContext(null)); // optional: guesses still work without it
     if (!recRef.current.ready) { // load the sign model alongside the tracking models
       setModel({ kind: "loading" });
       getClassifier()
@@ -203,7 +212,7 @@ export default function CameraView() {
     setDelegate(engine.delegate);
     setPhase("running");
     runLoop(engine);
-  }, [runLoop, stop, getClassifier]);
+  }, [runLoop, stop, getClassifier, context]);
 
   useEffect(() => () => {
     stop();
@@ -252,7 +261,13 @@ export default function CameraView() {
       {error && <p className="alert" role="alert">{error}</p>}
       {notice && <p className="advice advice--warn" role="status">{notice}</p>}
 
-      <RecognitionPanel model={model} running={running} signing={signing} faceOn={faceOn} results={results} />
+      <RecognitionPanel model={model} running={running} signing={signing} faceOn={faceOn} results={results}
+        context={context} scenario={scenario} onScenario={setScenario} useContext={useContext} onUseContext={setUseContext}
+        sentence={sentence} handledEnd={handledEnd}
+        onConfirm={(g) => { setSentence((s) => [...s, g]); setHandledEnd(latestEnd); }}
+        onSkip={() => setHandledEnd(latestEnd)}
+        onUndo={() => setSentence((s) => s.slice(0, -1))}
+        onClear={() => { setSentence([]); setHandledEnd(latestEnd); }} />
 
       <div className="panel track" aria-labelledby="tracking-heading">
         <h3 id="tracking-heading">Tracking</h3>

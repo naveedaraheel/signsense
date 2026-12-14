@@ -115,3 +115,25 @@ from the held-out test split (seed 1). Run time 7.4 minutes (median 2.7 s per cl
   Two fewer clips with no sign found also contributed (segmentation varies between runs on identical clips).
 - Known threats to validity: about 99% of test clips come from signers also in training; the clips are WLASL videos,
   not webcam footage from new signers, which the usability study must cover; one run, one seed.
+
+## Context awareness, measured offline (14 Dec 2026)
+Model cnn_live at the live frame rate (every 3rd frame). Phrases from data/phrases/*.json (67 of 83 testable: every word
+must be a model class with at least one held-out clip). For each phrase, one clip per word was drawn 30 times from the
+TEST split; the sentence model for a phrase was built without that phrase (leave-one-out). The two strengths were chosen
+on VALIDATION clips (w=1.0, penalty=1.0), then measured once on test. Previous words are taken as confirmed (true).
+
+| Setting | Word top-1 | Word top-5 | Phrase top-1 | Phrase top-5 |
+|---|---|---|---|---|
+| No context | 23.5% | 61.2% | 6.0% | 26.1% |
+| Scenario words only (penalty 1.0) | 24.3% | 63.4% | 6.0% | 29.1% |
+| Sentence model only (w 1.0) | 49.0% | 77.1% | 10.4% | 44.9% |
+| Both (w 1.0, penalty 1.0) | 50.4% | 77.8% | 11.2% | 46.4% |
+
+- The sentence model is the main gain; the setting filter adds little because the classifier rarely confuses a clinic
+  word with a bank word. A phrase counts as right only if every word is right, hence the low phrase figures.
+- Words inside the phrases are harder than the average sign (23.5% with no context against about 40% overall): the
+  frequent words (ME, YOU, NEED, ...) have few training clips. Collect more clips for the most frequent words first.
+- Caveats: (1) the 83 phrases were written by the project team, share patterns, and have not been checked by a fluent
+  signer; leave-one-out removes the phrase itself but not its near-duplicates, so signing sentences unlike these would
+  gain less; (2) context uses the true previous word, which assumes the user confirms each word; (3) one run.
+- The web port reproduces Python's re-ranked top five on 36 sample inputs (src/tests/context.test.ts).

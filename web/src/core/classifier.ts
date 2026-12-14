@@ -26,6 +26,9 @@ export interface ModelInfo {
 export interface TimedResult extends SegmentResult {
   featureMs: number;
   inferenceMs: number;
+  /** The model's probability for every sign (same order as `classes`), for context re-ranking. */
+  probs: Float32Array;
+  classes: string[];
 }
 
 export function softmax(logits: ArrayLike<number>): Float32Array {
@@ -67,7 +70,11 @@ export class SignClassifier {
   }
 
   /** Classify an already-built (N_FRAMES x N_SEQ_FEATURES) sequence. Returns top-k and the run time. */
-  async classifySequence(seq: Float32Array, k = 5): Promise<{ topK: SignCandidate[]; inferenceMs: number }> {
+  get classes(): string[] {
+    return this.info.classes;
+  }
+
+  async classifySequence(seq: Float32Array, k = 5): Promise<{ topK: SignCandidate[]; inferenceMs: number; probs: Float32Array }> {
     if (seq.length !== N_FRAMES * N_SEQ_FEATURES) throw new Error(`Expected ${N_FRAMES * N_SEQ_FEATURES} numbers, got ${seq.length}`);
     const t0 = performance.now();
     const input = new ort.Tensor("float32", seq, [1, N_FRAMES, N_SEQ_FEATURES]);
@@ -76,15 +83,16 @@ export class SignClassifier {
     if (logits.length !== this.info.classes.length) {
       throw new Error(`The model returned ${logits.length} scores but classes.json lists ${this.info.classes.length} signs.`);
     }
-    return { topK: topK(softmax(logits), this.info.classes, k), inferenceMs: performance.now() - t0 };
+    const probs = softmax(logits);
+    return { topK: topK(probs, this.info.classes, k), inferenceMs: performance.now() - t0, probs };
   }
 
   async classify(segment: Segment, k = 5): Promise<TimedResult> {
     const t0 = performance.now();
     const seq = buildSequence(segment.frames);
     const featureMs = performance.now() - t0;
-    const { topK: top, inferenceMs } = await this.classifySequence(seq, k);
-    return { start: segment.startMs, end: segment.endMs, topK: top, featureMs, inferenceMs };
+    const { topK: top, inferenceMs, probs } = await this.classifySequence(seq, k);
+    return { start: segment.startMs, end: segment.endMs, topK: top, featureMs, inferenceMs, probs, classes: this.info.classes };
   }
 
   /** Raw scores, for tests. */
