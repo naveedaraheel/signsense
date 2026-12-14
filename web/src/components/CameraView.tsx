@@ -3,6 +3,7 @@ import { describeCameraError, isCameraSupported } from "../core/camera";
 import { drawFrame } from "../core/draw";
 import { Ema, FpsMeter } from "../core/fps";
 import { LandmarkEngine, type FrameLandmarks } from "../core/landmarks";
+import { getAssets } from "../core/assets";
 import type { ContextModel } from "../core/context";
 import { Recogniser, loadClassifier, loadContext, type ShownResult } from "../core/recogniser";
 import type { Scenario } from "../types";
@@ -43,6 +44,7 @@ export default function CameraView() {
   const [results, setResults] = useState<ShownResult[]>([]);
   const [testing, setTesting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [offline, setOffline] = useState<boolean | null>(null);
   const [context, setContext] = useState<ContextModel | null>(null);
   const [scenario, setScenario] = useState<Scenario>("general");
   const [useContext, setUseContext] = useState(true);
@@ -181,6 +183,7 @@ export default function CameraView() {
         (e) => setModel({ kind: "error", message: `Recognition failed: ${e instanceof Error ? e.message : String(e)}` }),
       );
     }
+    getAssets().then((a) => setOffline(a.offline)).catch(() => setOffline(false));
     if (!context) loadContext().then(setContext).catch(() => setContext(null)); // optional: guesses still work without it
     if (!recRef.current.ready) { // load the sign model alongside the tracking models
       setModel({ kind: "loading" });
@@ -282,6 +285,7 @@ export default function CameraView() {
           <Row label="Speed" ok={fpsOk} text={running ? `${readout.fps.toFixed(0)} frames/s (${fpsOk ? "fast enough" : `below ${TARGET_FPS}`})` : "–"} off={!running} />
           <Row label="Model time" ok text={running ? `hands ${readout.ms.hands.toFixed(0)} ms, body ${readout.ms.pose.toFixed(0)} ms, face ${faceOn ? readout.ms.face.toFixed(0) : "off"} ms, whole frame ${readout.ms.frame.toFixed(0)} ms` : "–"} off={!running} />
         </dl>
+        {offline !== null && <p className="fine">{offline ? "Using files stored on this computer: no internet needed." : "Helper files are loaded from the internet."}</p>}
         {running && <p className="fine">Processing on your {delegate === "GPU" ? "graphics chip" : "processor"}. Video stays on this device.</p>}
       </div>
 

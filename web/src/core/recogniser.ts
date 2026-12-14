@@ -2,7 +2,8 @@
  * Glue between the live landmark stream and the sign classifier:
  * frames in -> segmenter -> classifier -> a result per sign (FR-4, FR-5).
  */
-import { SignClassifier, ORT_WASM_PATHS, type ModelInfo, type TimedResult } from "./classifier";
+import { getAssets } from "./assets";
+import { SignClassifier, type ModelInfo, type TimedResult } from "./classifier";
 import { ContextModel, type ContextData } from "./context";
 import { packFrame, type RawFrame } from "./features";
 import { Segmenter, type Segment, type SegmenterConfig, type SegmenterState } from "./segmenter";
@@ -65,5 +66,5 @@ export async function loadClassifier(base: string = import.meta.env.BASE_URL): P
   const res = await fetch(`${base}models/classes.json`);
   if (!res.ok) throw new Error(`classes.json was not found (HTTP ${res.status})`);
   const info = (await res.json()) as ModelInfo;
-  return SignClassifier.load(`${base}models/sign_model.onnx`, info, ORT_WASM_PATHS);
+  return SignClassifier.load(`${base}models/sign_model.onnx`, info, (await getAssets()).ortWasmPaths);
 }

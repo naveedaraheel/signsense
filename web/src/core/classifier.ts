@@ -7,10 +7,6 @@ import type { SegmentResult, SignCandidate } from "../types";
 import { N_FRAMES, N_SEQ_FEATURES, buildSequence } from "./features";
 import type { Segment } from "./segmenter";
 
-/** Keep equal to the installed onnxruntime-web version in package.json. */
-export const ORT_VERSION = "1.31.1";
-export const ORT_WASM_PATHS = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`;
-
 /** What ml/src/export_onnx.py writes to classes.json. */
 export interface ModelInfo {
   /** Which trained model this is (written by ml/src/export_onnx.py). */

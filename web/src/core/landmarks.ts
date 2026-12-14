@@ -4,17 +4,8 @@
  */
 import { FaceLandmarker, FilesetResolver, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
 import type { NormalizedLandmark } from "@mediapipe/tasks-vision";
+import { getAssets, type Assets } from "./assets";
 import { CADENCE, isDue } from "./schedule";
-
-// Keep this equal to the installed @mediapipe/tasks-vision version in package.json.
-const MEDIAPIPE_VERSION = "1.3.0";
-const WASM_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/wasm`;
-const MODEL_BASE = "https://storage.googleapis.com/mediapipe-models";
-const MODELS = {
-  hand: `${MODEL_BASE}/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task`,
-  pose: `${MODEL_BASE}/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task`,
-  face: `${MODEL_BASE}/face_landmarker/face_landmarker/float16/1/face_landmarker.task`,
-};
 
 export type { NormalizedLandmark };
 
@@ -47,26 +38,28 @@ export class LandmarkEngine {
    * Open the page with ?delegate=cpu or ?delegate=gpu to force one (for speed tests).
    */
   static async create(): Promise<LandmarkEngine> {
-    const fileset = await FilesetResolver.forVisionTasks(WASM_URL);
+    const assets = await getAssets();
+    const fileset = await FilesetResolver.forVisionTasks(assets.mediapipeWasm);
     const forced = new URLSearchParams(globalThis.location?.search ?? "").get("delegate");
-    if (forced === "cpu") return LandmarkEngine.build(fileset, "CPU");
-    if (forced === "gpu") return LandmarkEngine.build(fileset, "GPU");
+    if (forced === "cpu") return LandmarkEngine.build(fileset, "CPU", assets.models);
+    if (forced === "gpu") return LandmarkEngine.build(fileset, "GPU", assets.models);
     try {
-      return await LandmarkEngine.build(fileset, "GPU");
+      return await LandmarkEngine.build(fileset, "GPU", assets.models);
     } catch {
-      return await LandmarkEngine.build(fileset, "CPU");
+      return await LandmarkEngine.build(fileset, "CPU", assets.models);
     }
   }
 
   private static async build(
     fileset: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>,
     delegate: Delegate,
+    models: Assets["models"],
   ): Promise<LandmarkEngine> {
     const base = (url: string) => ({ modelAssetPath: url, delegate });
     const results = await Promise.allSettled([
-      HandLandmarker.createFromOptions(fileset, { baseOptions: base(MODELS.hand), runningMode: "VIDEO", numHands: 2 }),
-      PoseLandmarker.createFromOptions(fileset, { baseOptions: base(MODELS.pose), runningMode: "VIDEO", numPoses: 1 }),
-      FaceLandmarker.createFromOptions(fileset, { baseOptions: base(MODELS.face), runningMode: "VIDEO", numFaces: 1 }),
+      HandLandmarker.createFromOptions(fileset, { baseOptions: base(models.hand), runningMode: "VIDEO", numHands: 2 }),
+      PoseLandmarker.createFromOptions(fileset, { baseOptions: base(models.pose), runningMode: "VIDEO", numPoses: 1 }),
+      FaceLandmarker.createFromOptions(fileset, { baseOptions: base(models.face), runningMode: "VIDEO", numFaces: 1 }),
     ]);
     const failed = results.find((r) => r.status === "rejected");
     if (failed) {
