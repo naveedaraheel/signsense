@@ -25,6 +25,8 @@ export interface TimedResult extends SegmentResult {
   /** The model's probability for every sign (same order as `classes`), for context re-ranking. */
   probs: Float32Array;
   classes: string[];
+  /** The N_FRAMES x N_SEQ_FEATURES numbers the model saw (kept so a sign can be stored as a taught example). */
+  seq: Float32Array;
 }
 
 export function softmax(logits: ArrayLike<number>): Float32Array {
@@ -88,7 +90,7 @@ export class SignClassifier {
     const seq = buildSequence(segment.frames);
     const featureMs = performance.now() - t0;
     const { topK: top, inferenceMs, probs } = await this.classifySequence(seq, k);
-    return { start: segment.startMs, end: segment.endMs, topK: top, featureMs, inferenceMs, probs, classes: this.info.classes };
+    return { start: segment.startMs, end: segment.endMs, topK: top, featureMs, inferenceMs, probs, classes: this.info.classes, seq };
   }
 
   /** Raw scores, for tests. */

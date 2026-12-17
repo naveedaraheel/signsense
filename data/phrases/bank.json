@@ -262,6 +262,117 @@
    ],
    "english": "One hundred dollars in cash.",
    "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "HELP",
+    "MONEY"
+   ],
+   "english": "I need help with money.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "PROBLEM",
+    "CARD"
+   ],
+   "english": "I have a problem with my card.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PRICE",
+    "HOW",
+    "MUCH"
+   ],
+   "english": "How much does it cost?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "COST",
+    "HOW",
+    "MUCH"
+   ],
+   "english": "How much does it cost?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "PAY",
+    "RENT"
+   ],
+   "english": "I want to pay my rent.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "CHECK",
+    "BALANCE"
+   ],
+   "english": "I need to check my balance.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "SIGN",
+    "FORM"
+   ],
+   "english": "I need to sign a form.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "DEPOSIT",
+    "MONEY",
+    "TODAY"
+   ],
+   "english": "I want to deposit money today.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "BANK",
+    "OPEN",
+    "WHEN"
+   ],
+   "english": "When does the bank open?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "DOLLAR"
+   ],
+   "english": "I need dollars.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "MONEY",
+    "WHERE"
+   ],
+   "english": "Where is the money?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "MONEY"
+   ],
+   "english": "I need money.",
+   "is_question": false
   }
  ]
 }

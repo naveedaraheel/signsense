@@ -24,6 +24,7 @@ from .augment import augment
 from .dataset import ROOT, encode_labels, load_splits_at
 from .landmark_spec import N_FRAMES, N_SEQ_FEATURES
 from .model import SignCNN, count_parameters
+from .user_clips import add_user_clips, load_user_clips
 
 
 @torch.no_grad()
@@ -105,6 +106,16 @@ def selftest() -> None:
 RATES = {1: "full speed (25 fps)", 2: "half (about 12 fps)", 3: "a third (about 8 fps)"}
 
 
+def _user_eval(model: nn.Module, classes: list[str], x: np.ndarray, glosses: list[str]) -> dict:
+    index = {g: i for i, g in enumerate(classes)}
+    keep = [i for i, g in enumerate(glosses) if g in index]
+    return evaluate(model, x[keep], np.array([index[glosses[i]] for i in keep], dtype=np.int64))
+
+
+def _fmt(r: dict) -> str:
+    return f"{r['top1']:>8.1%}{r['top5']:>8.1%}   (n={r['n']})"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
@@ -120,6 +131,10 @@ def main() -> None:
     ap.add_argument("--no-live-aug", action="store_true", help="train on full-speed frames only (for comparison)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--name", default="sign_cnn")
+    ap.add_argument("--user-clips", type=Path, nargs="*", default=[], help="recordings exported from the page, added to the training set")
+    ap.add_argument("--user-repeat", type=int, default=3, help="copies of each recording in training (augmentation makes them differ)")
+    ap.add_argument("--user-test", type=Path, nargs="*", default=[], help="recordings from ANOTHER session, used only to measure")
+    ap.add_argument("--compare", default=None, help="name of an earlier checkpoint to measure on --user-test as well")
     args = ap.parse_args()
     if args.selftest:
         selftest()
@@ -129,7 +144,15 @@ def main() -> None:
     at = {k: load_splits_at(args.splits, args.landmarks, k) for k in RATES}
     classes, y_tr, y_va, y_te = encode_labels(at[1]["train"][1], at[1]["val"][1], at[1]["test"][1])
     keep_va, keep_te = y_va >= 0, y_te >= 0
+    x_user = g_user = None
+    if args.user_clips:
+        x_user, g_user = load_user_clips(args.user_clips)
     x_tr = at[1]["train"][0] if args.no_live_aug else np.stack([at[k]["train"][0] for k in RATES], axis=1)
+    if x_user is not None:
+        n0 = len(y_tr)
+        x_tr, y_tr, skipped = add_user_clips(x_tr, y_tr, classes, x_user, g_user, args.user_repeat)
+        print(f"added {len(y_tr) - n0} training rows from {len(g_user)} recordings x {args.user_repeat} copies"
+              + (f" (skipped, not model signs: {', '.join(skipped)})" if skipped else ""), flush=True)
     print(f"{len(classes)} signs | train {len(y_tr)}, val {int(keep_va.sum())}, test {int(keep_te.sum())} | "
           f"training at {'full speed only' if args.no_live_aug else 'all three frame rates'}", flush=True)
 
@@ -157,6 +180,17 @@ def main() -> None:
         "augmentation": not args.no_aug, "mirror": not args.no_mirror, "live_aug": not args.no_live_aug, "seed": args.seed,
         "label_smoothing": args.label_smoothing, "lr": args.lr, "batch": args.batch,
         "train_videos": len(y_tr), "signs": len(classes), "history": history}, indent=1))
+    if args.user_test:
+        xt, gt = load_user_clips(args.user_test)
+        print(f"\nYOUR OTHER SESSION ({len(gt)} recordings of {len(set(gt))} words), never used for training:")
+        print(f"{'model':<24}{'top-1':>8}{'top-5':>8}")
+        print(f"{args.name + ' (retrained)':<24}" + _fmt(_user_eval(model, classes, xt, gt)))
+        if args.compare:
+            ck = torch.load(args.out / f"{args.compare}.pt", map_location="cpu", weights_only=False)
+            old = SignCNN(len(ck["classes"]))
+            old.load_state_dict(ck["state_dict"])
+            print(f"{args.compare + ' (before)':<24}" + _fmt(_user_eval(old, ck["classes"], xt, gt)))
+        print("(few recordings, so differences of 10 points or less are not reliable)")
     print("saved to", args.out)
 
 

@@ -246,6 +246,199 @@
    ],
    "english": "I feel tired and weak.",
    "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "EYE",
+    "PAIN"
+   ],
+   "english": "My eye hurts.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "EAR",
+    "PAIN"
+   ],
+   "english": "My ear hurts.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "TOOTH",
+    "PAIN"
+   ],
+   "english": "My tooth hurts.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "THROAT",
+    "PAIN"
+   ],
+   "english": "I have a sore throat.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "ARM",
+    "PAIN"
+   ],
+   "english": "My arm hurts.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "HEART",
+    "PAIN"
+   ],
+   "english": "I have heart pain.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "COLD"
+   ],
+   "english": "I have a cold.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "SICK"
+   ],
+   "english": "I am sick.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "NURSE"
+   ],
+   "english": "I need a nurse.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "HOSPITAL"
+   ],
+   "english": "I need to go to the hospital.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "MEDICINE"
+   ],
+   "english": "I need medicine.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "BABY",
+    "SICK"
+   ],
+   "english": "My baby is sick.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "INFECTION"
+   ],
+   "english": "I have an infection.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "BLOOD",
+    "TEST"
+   ],
+   "english": "I need a blood test.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PAIN",
+    "BAD"
+   ],
+   "english": "The pain is bad.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "PAIN",
+    "WORSE"
+   ],
+   "english": "The pain is getting worse.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "FEEL",
+    "BETTER"
+   ],
+   "english": "I feel better.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "SURGERY",
+    "WHEN"
+   ],
+   "english": "When is the surgery?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "DOCTOR",
+    "WHEN",
+    "COME"
+   ],
+   "english": "When is the doctor coming?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "YOU",
+    "TAKE",
+    "MEDICINE",
+    "NIGHT"
+   ],
+   "english": "Take the medicine at night.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "REST"
+   ],
+   "english": "I need to rest.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "INSURANCE"
+   ],
+   "english": "I need insurance.",
+   "is_question": false
   }
  ]
 }

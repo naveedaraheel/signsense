@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { downloadRecordings } from "../core/exportRecordings";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { describeCameraError, isCameraSupported } from "../core/camera";
 import { drawFrame } from "../core/draw";
 import { Ema, FpsMeter } from "../core/fps";
@@ -6,8 +7,11 @@ import { LandmarkEngine, type FrameLandmarks } from "../core/landmarks";
 import { getAssets } from "../core/assets";
 import type { ContextModel } from "../core/context";
 import { Recogniser, loadClassifier, loadContext, type ShownResult } from "../core/recogniser";
+import { MIN_SAMPLES, PersonalModel, evaluatePersonal, type EvalResult } from "../core/personal";
+import { KEEP_FLAG, idbBackend } from "../core/personalStore";
 import type { Scenario } from "../types";
 import RecognitionPanel, { type ModelStatus } from "./RecognitionPanel";
+import TeachPanel from "./TeachPanel";
 import VideoTestPanel from "./VideoTestPanel";
 import type { SignClassifier } from "../core/classifier";
 import {
@@ -48,9 +52,27 @@ export default function CameraView() {
   const [context, setContext] = useState<ContextModel | null>(null);
   const [scenario, setScenario] = useState<Scenario>("general");
   const [useContext, setUseContext] = useState(true);
+  const [focus, setFocus] = useState(false); // off until `python -m src.focus_eval` shows a gain on real clips
   const [sentence, setSentence] = useState<string[]>([]);
   const [handledEnd, setHandledEnd] = useState<number | null>(null);
   const latestEnd = results[0]?.end ?? null;
+
+  // taught signs (FR-19)
+  const personalRef = useRef(new PersonalModel());
+  const teachRef = useRef<string | null>(null);
+  const keepRef = useRef(false);
+  const [teachWord, setTeachWord] = useState<string | null>(null);
+  const [taughtVersion, setTaughtVersion] = useState(0);
+  const [usePersonal, setUsePersonal] = useState(true);
+  const [keep, setKeep] = useState(false);
+  const [keepError, setKeepError] = useState<string | null>(null);
+  const [classes, setClasses] = useState<string[]>([]);
+  const [teachNote, setTeachNote] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [evaluation, setEvaluation] = useState<EvalResult | null>(null);
+  const [gamma, setGamma] = useState(personalRef.current.gamma);
+  teachRef.current = teachWord;
+  keepRef.current = keep;
 
   const getEngine = useCallback(() => {
     if (!engineRef.current) {
@@ -73,6 +95,72 @@ export default function CameraView() {
   }, []);
 
   faceOnRef.current = faceOn;
+
+  /** Call after the taught signs changed: re-orders the guesses, and saves if the user opted in. */
+  const taughtChanged = useCallback(() => {
+    setTaughtVersion((v) => v + 1);
+    setEvaluation(null); // the old check no longer describes these examples
+    if (keepRef.current) idbBackend.save(personalRef.current.all()).catch(() => setKeepError("Your signs could not be saved in this browser."));
+  }, []);
+
+  // load signs the user chose to keep earlier (the flag exists only if they opted in)
+  useEffect(() => {
+    let flag = false;
+    try { flag = localStorage.getItem(KEEP_FLAG) === "1"; } catch { /* storage blocked: nothing was kept */ }
+    if (!flag) return;
+    setKeep(true);
+    idbBackend.load()
+      .then((s) => { personalRef.current.replaceAll(s); setTaughtVersion((v) => v + 1); })
+      .catch(() => setKeepError("Your saved signs could not be read from this browser."));
+  }, []);
+
+  const changeKeep = useCallback((on: boolean) => {
+    setKeepError(null);
+    try {
+      if (on) {
+        localStorage.setItem(KEEP_FLAG, "1");
+        idbBackend.save(personalRef.current.all()).catch(() => setKeepError("Your signs could not be saved in this browser."));
+      } else {
+        localStorage.removeItem(KEEP_FLAG);
+        idbBackend.clear().catch(() => { /* nothing was stored */ });
+      }
+      setKeep(on);
+    } catch {
+      setKeepError("This browser does not allow saving here, so your signs stay in memory only.");
+    }
+  }, []);
+
+  const suggested = useMemo(() => {
+    if (!context || classes.length === 0) return [];
+    const known = new Set(classes), count = new Map<string, number>();
+    for (const ph of context.allPhrases()) for (const g of ph.gloss) if (known.has(g)) count.set(g, (count.get(g) ?? 0) + 1);
+    return [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10).map(([g]) => g);
+  }, [context, classes]);
+
+  const startTeach = useCallback((w: string | null) => {
+    setTeachWord(w);
+    setTeachNote(null);
+  }, []);
+
+  const runCheck = useCallback(async () => {
+    const clf = clfRef.current;
+    if (!clf) return;
+    setChecking(true);
+    try {
+      const samples = personalRef.current.all().filter((s) => (personalRef.current.counts()[s.gloss] ?? 0) >= MIN_SAMPLES);
+      const probs: Float32Array[] = [];
+      for (const s of samples) probs.push((await clf.classifySequence(s.seq)).probs);
+      const ev = evaluatePersonal(samples, probs, clf.classes);
+      personalRef.current.gamma = ev.bestGamma;
+      setGamma(ev.bestGamma);
+      setEvaluation(ev);
+      setTaughtVersion((v) => v + 1);
+    } catch (e) {
+      setTeachNote(`The check failed: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setChecking(false);
+    }
+  }, []);
 
   const stop = useCallback(() => {
     runId.current++;
@@ -179,7 +267,16 @@ export default function CameraView() {
 
     if (!recRef.current) {
       recRef.current = new Recogniser(
-        (r) => setResults((prev) => [r, ...prev].slice(0, 6)),
+        (r) => {
+          const word = teachRef.current;
+          if (word) { // teaching: store this sign as an example of the chosen word instead of showing guesses
+            personalRef.current.add(word, r.seq);
+            setTeachNote(`Saved example ${personalRef.current.counts()[word]} of “${word.toLowerCase().replace(/_/g, " ")}”.`);
+            taughtChanged();
+          } else {
+            setResults((prev) => [r, ...prev].slice(0, 6));
+          }
+        },
         (e) => setModel({ kind: "error", message: `Recognition failed: ${e instanceof Error ? e.message : String(e)}` }),
       );
     }
@@ -188,7 +285,7 @@ export default function CameraView() {
     if (!recRef.current.ready) { // load the sign model alongside the tracking models
       setModel({ kind: "loading" });
       getClassifier()
-        .then((c) => { recRef.current?.setClassifier(c); setModel({ kind: "ready" }); })
+        .then((c) => { recRef.current?.setClassifier(c); setClasses(c.classes); setModel({ kind: "ready" }); })
         .catch((e: unknown) => {
           const msg = e instanceof Error ? e.message : String(e);
           setModel({ kind: "error", message: msg.includes("classes.json")
@@ -215,7 +312,7 @@ export default function CameraView() {
     setDelegate(engine.delegate);
     setPhase("running");
     runLoop(engine);
-  }, [runLoop, stop, getClassifier, context]);
+  }, [runLoop, stop, getClassifier, context, taughtChanged]);
 
   useEffect(() => () => {
     stop();
@@ -270,7 +367,17 @@ export default function CameraView() {
         onConfirm={(g) => { setSentence((s) => [...s, g]); setHandledEnd(latestEnd); }}
         onSkip={() => setHandledEnd(latestEnd)}
         onUndo={() => setSentence((s) => s.slice(0, -1))}
-        onClear={() => { setSentence([]); setHandledEnd(latestEnd); }} />
+        onClear={() => { setSentence([]); setHandledEnd(latestEnd); }}
+        personal={personalRef.current} usePersonal={usePersonal} taughtVersion={taughtVersion} focus={focus} onFocus={setFocus} />
+
+      <TeachPanel onExport={() => downloadRecordings(personalRef.current.all())} classes={classes} suggested={suggested} counts={personalRef.current.counts()} ready={running && model.kind === "ready"}
+        teachWord={teachWord} onTeach={startTeach} note={teachNote}
+        usePersonal={usePersonal} onUsePersonal={setUsePersonal} keep={keep} onKeep={changeKeep} keepError={keepError}
+        active={personalRef.current.active} gamma={gamma}
+        onRemoveLast={(g) => { personalRef.current.removeLast(g); taughtChanged(); }}
+        onRemoveWord={(g) => { personalRef.current.removeWord(g); taughtChanged(); }}
+        onClearAll={() => { personalRef.current.clear(); setTeachWord(null); taughtChanged(); if (keepRef.current) idbBackend.clear().catch(() => {}); }}
+        onCheck={runCheck} checking={checking} evaluation={evaluation} />
 
       <div className="panel track" aria-labelledby="tracking-heading">
         <h3 id="tracking-heading">Tracking</h3>

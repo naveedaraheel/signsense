@@ -229,6 +229,104 @@
    ],
    "english": "I need an interpreter.",
    "is_question": false
+  },
+  {
+   "gloss": [
+    "ME",
+    "LIVE",
+    "HERE"
+   ],
+   "english": "I live here.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "HOME",
+    "WHERE"
+   ],
+   "english": "Where is your home?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "YOU",
+    "WANT",
+    "DRINK",
+    "WATER"
+   ],
+   "english": "Do you want to drink water?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "WANT",
+    "HELP"
+   ],
+   "english": "I want some help.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "UNDERSTAND",
+    "ME"
+   ],
+   "english": "Do you understand me?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "NEED",
+    "PHONE"
+   ],
+   "english": "I need a phone.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "WHAT",
+    "TIME",
+    "NOW"
+   ],
+   "english": "What time is it now?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "WORRIED"
+   ],
+   "english": "I am worried.",
+   "is_question": false
+  },
+  {
+   "gloss": [
+    "YOU",
+    "NEED",
+    "HELP"
+   ],
+   "english": "Do you need help?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "WHERE",
+    "YOU",
+    "GO"
+   ],
+   "english": "Where are you going?",
+   "is_question": true
+  },
+  {
+   "gloss": [
+    "ME",
+    "THIRSTY"
+   ],
+   "english": "I am thirsty.",
+   "is_question": false
   }
  ]
 }

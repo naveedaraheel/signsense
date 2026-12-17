@@ -12,5 +12,4 @@ web/public/models/*.onnx
 ml/checkpoints/
 web/src/tests/fixtures/real_*.json
 
-# local offline copy of runtime files (made by web/scripts/copy-vendor.mjs; 45 MB, not for GitHub)
 web/public/vendor/

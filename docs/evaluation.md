@@ -137,3 +137,31 @@ on VALIDATION clips (w=1.0, penalty=1.0), then measured once on test. Previous w
   signer; leave-one-out removes the phrase itself but not its near-duplicates, so signing sentences unlike these would
   gain less; (2) context uses the true previous word, which assumes the user confirms each word; (3) one run.
 - The web port reproduces Python's re-ranked top five on 36 sample inputs (src/tests/context.test.ts).
+
+## Personalisation: "Teach it my signs" (FR-19), method (15 Dec 2026)
+RESULTS: NOT YET MEASURED. The numbers below are to be filled in from a real run in the page, not estimated.
+
+Method. The user records 3 examples of each of several words. Each example is the 32 x 224 feature sequence the model
+sees (landmark numbers only, no video). For a new sign, the RMS distance to the nearest stored example of each taught word
+re-weights that word's probability: log p' = log p_model + gamma * (score - mean score over taught words), where score is
+minus the distance divided by tau (the typical distance between two examples of the same word, measured on the user's own
+examples). The model file is not retrained. Words that were not taught are unchanged, and nothing changes until two words
+have at least 2 examples each.
+
+Measurement. "Check how much it helps" runs a leave-one-out test on the user's own examples: each example is treated as a
+new sign, scored against the others, and compared with the model alone, at gamma 0, 1, 2 and 4. The best gamma (smallest on a
+tie) is then used. Caveats to state in the report: the examples were recorded in one sitting, gamma is chosen on the same
+examples (so the table is an upper estimate), and the sample is tiny (a few words, 3 examples each). A fairer test would
+record a second session on another day and score it against the first.
+
+| Taught words | Examples per word | Model alone top-1 / top-5 | With taught signs top-1 / top-5 | Chosen gamma |
+|---|---|---|---|---|
+| (fill in from the page) | | | | |
+
+## Phrase library grew after the context measurement (17 Dec 2026)
+data/phrases now holds 128 phrases (was 83): 45 were added on 17 Dec so more demo sentences translate to proper English
+(for example "ME EYE PAIN" -> "My eye hurts."). The context figures above were measured on the ORIGINAL 83 phrases and were
+NOT re-measured; the shipped context.json is built from all 128, so the page's context behaviour differs slightly from
+what those tables describe. To refresh the numbers run `python -m src.context_eval --name cnn_live` (needs the clip data).
+Phrases that are not in the library get an English sentence from a few grammar rules (e.g. "ME KNEE PAIN" -> "My knee
+hurts.") or, failing that, the words in order; the page labels which of the three was used.

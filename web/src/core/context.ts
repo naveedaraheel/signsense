@@ -20,9 +20,18 @@ export interface ScenarioData {
   phrases: PhraseEntry[];
 }
 /** What ml/src/export_context.py writes to models/context.json. */
-export interface ContextData { w: number; penalty: number; scenarios: Record<Scenario, ScenarioData> }
+export interface ContextData { w: number; penalty: number; /** strength of the focus filter (optional; default below) */ focusPenalty?: number; scenarios: Record<Scenario, ScenarioData> }
 
-interface Prepared { data: ScenarioData; vocab: Set<string>; total: number; ctxTotal: Record<string, number> }
+/** Default strength of the focus filter: outside words lose about 4 in log score (their probability is cut about 55 times). */
+export const DEFAULT_FOCUS_PENALTY = 4;
+
+export interface FocusOptions {
+  /** Words that are always allowed, for example the words the user taught. */
+  extra?: Iterable<string>;
+  penalty?: number;
+}
+
+interface Prepared { data: ScenarioData; vocab: Set<string>; focus: Set<string>; total: number; ctxTotal: Record<string, number> }
 
 export class ContextModel {
   private readonly prepared: Record<string, Prepared> = {};
@@ -33,11 +42,15 @@ export class ContextModel {
       const total = Object.values(sc.uni).reduce((a, b) => a + b, 0);
       const ctxTotal: Record<string, number> = {};
       for (const [prev, row] of Object.entries(sc.bi)) ctxTotal[prev] = Object.values(row).reduce((a, b) => a + b, 0);
-      this.prepared[name] = { data: sc, vocab: new Set(sc.vocab), total, ctxTotal };
+      this.prepared[name] = { data: sc, vocab: new Set(sc.vocab), focus: new Set(sc.phrases.flatMap((p) => p.gloss)), total, ctxTotal };
     }
   }
 
   get defaults(): { w: number; penalty: number } { return { w: this.data.w, penalty: this.data.penalty }; }
+
+  /** The words used in this setting's example phrases: what "focus" restricts the guesses to. */
+  focusWords(scenario: Scenario): string[] { return [...this.prepared[scenario].focus].sort(); }
+  get focusPenalty(): number { return this.data.focusPenalty ?? DEFAULT_FOCUS_PENALTY; }
 
   /** All phrases of every setting, for turning a finished sentence into English. */
   allPhrases(): PhraseEntry[] {
@@ -67,9 +80,15 @@ export class ContextModel {
   /** The top-k signs after context, with probabilities that sum to 1 over all signs. */
   top(
     scenario: Scenario, probs: ArrayLike<number>, classes: string[], prev: string | null, k = 5,
-    w = this.data.w, penalty = this.data.penalty,
+    w = this.data.w, penalty = this.data.penalty, focus?: FocusOptions,
   ): SignCandidate[] {
-    const mask = this.inScenario(scenario, classes);
+    // With focus on, only the words of this setting's phrases (and the extra words) are "in"; the rest pay the focus penalty.
+    let mask = this.inScenario(scenario, classes);
+    if (focus) {
+      const allowed = new Set([...this.prepared[scenario].focus, ...(focus.extra ?? [])]);
+      mask = classes.map((g) => allowed.has(g));
+      penalty = focus.penalty ?? this.focusPenalty;
+    }
     const scores = new Float64Array(classes.length);
     let max = -Infinity;
     for (let i = 0; i < classes.length; i++) {

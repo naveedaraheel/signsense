@@ -1,5 +1,7 @@
 import { useMemo } from "react";
+import { topK } from "../core/classifier";
 import type { ContextModel } from "../core/context";
+import type { PersonalModel } from "../core/personal";
 import type { ShownResult } from "../core/recogniser";
 import { glossesToEnglish } from "../core/translate";
 import type { Scenario, SignCandidate } from "../types";
@@ -33,6 +35,13 @@ interface Props {
   onSkip: () => void;
   onUndo: () => void;
   onClear: () => void;
+  /** Taught signs (FR-19). `taughtVersion` changes whenever they do, so the guesses are re-ordered. */
+  personal: PersonalModel;
+  usePersonal: boolean;
+  taughtVersion: number;
+  /** Restrict guesses to the words of this setting's phrases (plus taught words). */
+  focus: boolean;
+  onFocus: (on: boolean) => void;
 }
 
 function speak(text: string) {
@@ -49,12 +58,18 @@ export default function RecognitionPanel(p: Props) {
   const prev = p.sentence.length ? p.sentence[p.sentence.length - 1] : null;
   const contextOn = p.useContext && p.context !== null;
 
-  const shown = useMemo<{ top: SignCandidate[]; reordered: boolean } | null>(() => {
+  const shown = useMemo<{ top: SignCandidate[]; reordered: boolean; before: string; personalFrom: string | null } | null>(() => {
     if (!pending) return null;
-    if (!contextOn) return { top: pending.topK, reordered: false };
-    const top = p.context!.top(p.scenario, pending.probs, pending.classes, prev, 5);
-    return { top, reordered: top[0].gloss !== pending.topK[0].gloss };
-  }, [pending, contextOn, p.context, p.scenario, prev]);
+    const personalOn = p.usePersonal && p.personal.active;
+    const base = personalOn ? p.personal.adjust(pending.probs, pending.classes, pending.seq) : pending.probs;
+    const afterPersonal = topK(base, pending.classes, 5);
+    const personalFrom = personalOn && afterPersonal[0].gloss !== pending.topK[0].gloss ? pending.topK[0].gloss : null;
+    if (!contextOn) return { top: afterPersonal, reordered: false, before: afterPersonal[0].gloss, personalFrom };
+    const focusOpts = p.focus ? { extra: p.personal.all().map((s) => s.gloss) } : undefined;
+    const top = p.context!.top(p.scenario, base, pending.classes, prev, 5, undefined, undefined, focusOpts);
+    return { top, reordered: top[0].gloss !== afterPersonal[0].gloss, before: afterPersonal[0].gloss, personalFrom };
+    // taughtVersion: the taught signs are mutated in place, so it stands in for them
+  }, [pending, contextOn, p.context, p.scenario, prev, p.usePersonal, p.personal, p.taughtVersion, p.focus]);
 
   const english = useMemo(
     () => glossesToEnglish(p.sentence, p.context ? p.context.allPhrases() : []),
@@ -88,6 +103,11 @@ export default function RecognitionPanel(p: Props) {
         <input type="checkbox" checked={p.useContext} onChange={(e) => p.onUseContext(e.target.checked)} disabled={p.context === null} />
         Use the setting and the previous word to re-order guesses
       </label>
+      <label className="check check--small">
+        <input type="checkbox" checked={p.focus} onChange={(e) => p.onFocus(e.target.checked)} disabled={p.context === null || !p.useContext} />
+        Focus on the words of these phrases (experimental){p.context ? ` (${p.context.focusWords(p.scenario).length} signs instead of ${pending ? pending.classes.length : 262})` : ""}
+      </label>
+      {p.focus && p.useContext && <p className="fine">Words outside the phrases are pushed down but can still win if the model is very sure. Turn this off to recognise any sign.</p>}
       {p.context === null && <p className="fine">Context data is not available, so guesses show the model’s own order.</p>}
 
       <p className={`advice ${p.model.kind === "error" ? "advice--warn" : ""}`} role="status" aria-live="polite">{status}</p>
@@ -111,8 +131,11 @@ export default function RecognitionPanel(p: Props) {
           {contextOn && (
             <p className="fine">
               Ordered using the {SCENARIO_LABELS[p.scenario].toLowerCase()} setting{prev ? ` and the previous word “${pretty(prev)}”` : ""}.
-              {shown.reordered && ` Without context the first guess would have been “${pretty(pending.topK[0].gloss)}”.`}
+              {shown.reordered && ` Without context the first guess would have been “${pretty(shown.before)}”.`}
             </p>
+          )}
+          {shown.personalFrom && (
+            <p className="fine">Your taught signs changed the first guess from “{pretty(shown.personalFrom)}” to “{pretty(shown.before)}”.</p>
           )}
           <p className={`fine ${pending.latencyMs > LATENCY_TARGET_MS ? "fine--warn" : ""}`}>
             Ready {Math.round(pending.latencyMs)} ms after the sign ended (target: under {LATENCY_TARGET_MS} ms).
@@ -128,7 +151,8 @@ export default function RecognitionPanel(p: Props) {
         {english.text && (
           <p className="sentence-en" aria-live="polite">
             {english.text}
-            {!english.exact && <span className="fine"> (word by word, not a known phrase)</span>}
+            {english.source === "rules" && <span className="fine"> (built from grammar rules, not a known phrase: check it before speaking)</span>}
+            {english.source === "words" && <span className="fine"> (word by word, not a known phrase)</span>}
           </p>
         )}
         <div className="controls">
