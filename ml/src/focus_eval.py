@@ -21,7 +21,14 @@ from pathlib import Path
 
 import numpy as np
 
-from .context import ROOT, SCENARIOS, BigramLM, load_phrases, scenario_vocab, score_phrase
+from .context import (
+    ROOT,
+    SCENARIOS,
+    BigramLM,
+    load_phrases,
+    scenario_vocab,
+    score_phrase,
+)
 from .context_eval import DRAWS, build_items, grouped, model_probs, pooled
 
 FOCUS_PENALTY_GRID = (1.0, 2.0, 4.0, 8.0)
