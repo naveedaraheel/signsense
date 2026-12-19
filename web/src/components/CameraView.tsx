@@ -358,6 +358,7 @@ export default function CameraView() {
         </label>
       </div>
 
+      {running && <p className={`advice ${advice !== "Tracking is working." ? "advice--warn" : ""}`} role="status">{advice}</p>}
       {error && <p className="alert" role="alert">{error}</p>}
       {notice && <p className="advice advice--warn" role="status">{notice}</p>}
 
@@ -370,6 +371,8 @@ export default function CameraView() {
         onClear={() => { setSentence([]); setHandledEnd(latestEnd); }}
         personal={personalRef.current} usePersonal={usePersonal} taughtVersion={taughtVersion} focus={focus} onFocus={setFocus} />
 
+      <details className="more">
+        <summary className="btn btn--small">More tools: teach my signs, tracking details, accuracy test</summary>
       <TeachPanel onExport={() => downloadRecordings(personalRef.current.all())} classes={classes} suggested={suggested} counts={personalRef.current.counts()} ready={running && model.kind === "ready"}
         teachWord={teachWord} onTeach={startTeach} note={teachNote}
         usePersonal={usePersonal} onUsePersonal={setUsePersonal} keep={keep} onKeep={changeKeep} keepError={keepError}
@@ -381,9 +384,7 @@ export default function CameraView() {
 
       <div className="panel track" aria-labelledby="tracking-heading">
         <h3 id="tracking-heading">Tracking</h3>
-        <p className={`advice ${running && advice !== "Tracking is working." ? "advice--warn" : ""}`} role="status">
-          {running ? advice : "Start the camera to see tracking status."}
-        </p>
+        <p className="advice">{running ? advice : "Start the camera to see tracking status."}</p>
         <dl className="rows">
           <Row label="Hands" ok={readout.hands > 0} text={running ? describeHands(readout.hands) : "–"} off={!running} />
           <Row label="Body" ok={readout.pose} text={running ? (readout.pose ? "Detected" : "Not detected") : "–"} off={!running} />
@@ -398,6 +399,7 @@ export default function CameraView() {
 
       <VideoTestPanel videoRef={videoRef} canvasRef={canvasRef} getEngine={getEngine} renewEngine={renewEngine} getClassifier={getClassifier}
         disabled={active} onBusy={setTesting} />
+      </details>
     </section>
   );
 }
