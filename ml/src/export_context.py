@@ -35,6 +35,15 @@ def build_context(data_dir: Path, vocab_json: Path, w: float, penalty: float, fo
     return out
 
 
+def build_to_signs(data: Path) -> dict:
+    """English to sign words (FR-14/16): the dictionary, the words ASL leaves out, and which signs we have clips for."""
+    e2g = json.loads((data / "vocab" / "en_to_gloss.json").read_text(encoding="utf-8"))
+    signs = json.loads((data / "vocab" / "vocab.json").read_text(encoding="utf-8"))["signs"]
+    return {"dropped": e2g["dropped_words"], "map": e2g["map"],
+            "glosses": sorted(x["gloss"] for x in signs),
+            "has_clip": sorted(x["gloss"] for x in signs if not x.get("needs_recording"))}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=ROOT / "web" / "public" / "models" / "context.json")
@@ -51,6 +60,9 @@ def main() -> None:
     ctx = build_context(ROOT / "data", ROOT / "data" / "vocab" / "vocab.json", w, penalty, focus_penalty)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(ctx, separators=(",", ":")), encoding="utf-8")
+    to_signs = args.out.parent / "to_signs.json"
+    to_signs.write_text(json.dumps(build_to_signs(ROOT / "data"), separators=(",", ":")), encoding="utf-8")
+    print(f"wrote {to_signs}")
     print(f"wrote {args.out} (w {w}, penalty {penalty}, focus penalty {focus_penalty}, {args.out.stat().st_size / 1000:.0f} kB)")
 
 

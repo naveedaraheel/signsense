@@ -18,3 +18,11 @@ def test_fixture_cases_are_well_formed() -> None:
     for c in f["cases"]:
         assert len(c["probs"]) == len(f["classes"]) and len(c["top"]) == 5
         assert c["top"][0][1] >= c["top"][4][1]
+
+
+def test_to_signs_export_has_dictionary_and_clip_list() -> None:
+    from src.export_context import build_to_signs
+
+    d = build_to_signs(ROOT / "data")
+    assert "pain" in d["map"] or "ache" in d["map"]
+    assert d["dropped"] and set(d["has_clip"]) <= set(d["glosses"])

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import CameraView from "./components/CameraView";
+import TextToSignPanel from "./components/TextToSignPanel";
 import SettingsBar from "./components/SettingsBar";
 import { applyPrefs, loadPrefs, savePrefs } from "./core/prefs";
 
@@ -30,6 +31,7 @@ export default function App() {
       </header>
       <main id="main" tabIndex={-1}>
         <CameraView />
+        <TextToSignPanel />
       </main>
     </div>
   );

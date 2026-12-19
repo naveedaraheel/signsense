@@ -149,3 +149,21 @@ details[open] > summary.btn::before { content: "▾"; }
 .btn:hover:not(:disabled) { filter: brightness(1.08); }
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .cand { min-height: 48px; }
+
+/* English to sign */
+.text2sign { margin-top: 1rem; display: grid; gap: 0.5rem; }
+.text2sign textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 8px; padding: 0.5rem; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; counter-reset: c; }
+.chip { counter-increment: c; padding: 0.5rem 0.75rem; border: 2px solid var(--accent); border-radius: 999px; font-weight: 700; text-transform: uppercase; }
+.chip::before { content: counter(c) ". "; font-weight: 400; color: var(--muted); }
+.chip--noclip { border-style: dashed; border-color: var(--line); }
+.warn { color: var(--warn); }
+
+/* avatar */
+.avatar { display: grid; gap: 0.5rem; justify-items: start; }
+.avatar canvas { width: min(100%, 360px); height: auto; aspect-ratio: 1; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; }
+.avatar-now { margin: 0; }
+.avatar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.avatar-controls select { font: inherit; min-height: 44px; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 8px; padding: 0 0.5rem; }
+.avatar-scrub { display: grid; gap: 0.25rem; width: min(100%, 360px); }
+.avatar-scrub input { width: 100%; min-height: 44px; }

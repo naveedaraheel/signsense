@@ -13,3 +13,4 @@ ml/checkpoints/
 web/src/tests/fixtures/real_*.json
 
 web/public/vendor/
+web/public/clips/clips.json
