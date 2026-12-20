@@ -1,8 +1,10 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { topK } from "../core/classifier";
 import type { ContextModel } from "../core/context";
 import type { PersonalModel } from "../core/personal";
 import type { ShownResult } from "../core/recogniser";
+import type { Prefs } from "../core/prefs";
+import { isUnsure, type Turn, type Word } from "../core/sentence";
 import { glossesToEnglish } from "../core/translate";
 import type { Scenario, SignCandidate } from "../types";
 
@@ -31,7 +33,14 @@ interface Props {
   sentence: string[];
   /** `end` time of the result the user has already dealt with (confirmed or skipped). */
   handledEnd: number | null;
-  onConfirm: (gloss: string) => void;
+  onConfirm: (gloss: string, prob: number, alts: SignCandidate[]) => void;
+  words: Word[];
+  prefs: Prefs;
+  history: Turn[];
+  /** change a word to one of its alternatives, or (null) remove it */
+  onEditWord: (index: number, gloss: string | null) => void;
+  onFinish: (english: string) => void;
+  onClearHistory: () => void;
   onSkip: () => void;
   onUndo: () => void;
   onClear: () => void;
@@ -44,15 +53,17 @@ interface Props {
   onFocus: (on: boolean) => void;
 }
 
-function speak(text: string) {
+function speak(text: string, rate: number) {
   if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-US";
+  u.rate = rate;
   window.speechSynthesis.speak(u);
 }
 
 export default function RecognitionPanel(p: Props) {
+  const [editing, setEditing] = useState<number | null>(null);
   const latest = p.results[0];
   const pending = latest && latest.end !== p.handledEnd ? latest : null;
   const prev = p.sentence.length ? p.sentence[p.sentence.length - 1] : null;
@@ -118,7 +129,7 @@ export default function RecognitionPanel(p: Props) {
           <ol className="cands" aria-label="Guesses, best first">
             {shown.top.map((c, i) => (
               <li key={c.gloss}>
-                <button type="button" className={`cand ${i === 0 ? "cand--best" : ""}`} onClick={() => p.onConfirm(c.gloss)}
+                <button type="button" className={`cand ${i === 0 ? "cand--best" : ""}`} onClick={() => p.onConfirm(c.gloss, c.prob, shown.top)}
                   aria-label={`Confirm ${pretty(c.gloss)}, ${pct(c.prob)}`}>
                   <span className="cand-name">{pretty(c.gloss)}</span>
                   <span className="bar" aria-hidden="true"><span style={{ width: pct(c.prob) }} /></span>
@@ -145,9 +156,31 @@ export default function RecognitionPanel(p: Props) {
 
       <div className="sentence">
         <h4>Sentence</h4>
-        <p className="sentence-words" aria-live="polite">
-          {p.sentence.length ? p.sentence.map(pretty).join(" · ") : "Confirm words to build a sentence."}
-        </p>
+        {p.words.length === 0 ? <p className="sentence-words">Confirm words to build a sentence.</p> : (
+          <>
+            <ul className="words" aria-label="Words so far. Tap a word to change or remove it." aria-live="polite">
+              {p.words.map((w, i) => {
+                const unsure = isUnsure(w, p.prefs.confidence), open = editing === i;
+                return (
+                  <li key={`${w.gloss}-${i}`}>
+                    <button type="button" className={`word ${unsure ? "word--unsure" : ""}`} aria-expanded={open} onClick={() => setEditing(open ? null : i)}>
+                      {pretty(w.gloss)} <span className="word-pct">{pct(w.prob)}{unsure ? ", unsure" : ""}</span>
+                    </button>
+                    {open && (
+                      <div className="word-edit" role="group" aria-label={`Change ${pretty(w.gloss)}`}>
+                        {w.alts.filter((a) => a.gloss !== w.gloss).map((a) => (
+                          <button key={a.gloss} type="button" className="btn btn--small" onClick={() => { p.onEditWord(i, a.gloss); setEditing(null); }}>{pretty(a.gloss)} {pct(a.prob)}</button>
+                        ))}
+                        <button type="button" className="btn btn--small" onClick={() => { p.onEditWord(i, null); setEditing(null); }}>Remove this word</button>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="fine">“Unsure” means the model was under {Math.round(p.prefs.confidence * 100)}% sure of that word. Tap a word to change it to another guess, or remove it and sign it again.</p>
+          </>
+        )}
         {english.text && (
           <p className="sentence-en" aria-live="polite">
             {english.text}
@@ -156,11 +189,24 @@ export default function RecognitionPanel(p: Props) {
           </p>
         )}
         <div className="controls">
-          <button type="button" className="btn btn--small" onClick={() => speak(english.text)} disabled={!canSpeak || !english.text}>Speak</button>
+          <button type="button" className="btn btn--small" onClick={() => speak(english.text, p.prefs.speechRate)} disabled={!canSpeak || !english.text}>Speak</button>
           <button type="button" className="btn btn--small" onClick={p.onUndo} disabled={p.sentence.length === 0}>Undo last word</button>
           <button type="button" className="btn btn--small" onClick={p.onClear} disabled={p.sentence.length === 0 && !pending}>Clear</button>
+          <button type="button" className="btn btn--small" onClick={() => { p.onFinish(english.text); setEditing(null); }} disabled={p.sentence.length === 0}>
+            {p.prefs.history ? "Finish sentence" : "Start a new sentence"}
+          </button>
         </div>
       </div>
+
+      {p.prefs.history && p.history.length > 0 && (
+        <div className="history">
+          <h4>Conversation so far</h4>
+          <ol aria-label="Finished sentences, oldest first">
+            {p.history.map((t) => <li key={t.at}>{t.english || t.glosses.map(pretty).join(" ")}</li>)}
+          </ol>
+          <button type="button" className="btn btn--small" onClick={p.onClearHistory}>Clear conversation</button>
+        </div>
+      )}
 
       <p className="fine">
         In testing, the top guess was right about {Math.round(MODEL_ACCURACY.top1 * 10)} times in 10, and the right sign was

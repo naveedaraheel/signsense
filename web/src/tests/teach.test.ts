@@ -1,3 +1,4 @@
+import { DEFAULT_PREFS } from "../core/prefs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -69,7 +70,8 @@ describe("RecognitionPanel with taught signs", () => {
   const base = {
     model: { kind: "ready" as const }, running: true, signing: false, faceOn: true, results: [result], context: null,
     scenario: "general" as const, onScenario: () => {}, useContext: true, onUseContext: () => {}, sentence: [], handledEnd: null,
-    onConfirm: () => {}, onSkip: () => {}, onUndo: () => {}, onClear: () => {}, taughtVersion: 1, focus: false, onFocus: () => {},
+    onConfirm: () => {}, onSkip: () => {}, onUndo: () => {}, onClear: () => {},
+    words: [], prefs: DEFAULT_PREFS, history: [], onEditWord: () => {}, onFinish: () => {}, onClearHistory: () => {}, taughtVersion: 1, focus: false, onFocus: () => {},
   };
   it("puts the taught word first and tells the user why", () => {
     const html = renderToStaticMarkup(createElement(RecognitionPanel, { ...base, personal, usePersonal: true }));

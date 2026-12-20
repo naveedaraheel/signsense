@@ -167,3 +167,19 @@ details[open] > summary.btn::before { content: "▾"; }
 .avatar-controls select { font: inherit; min-height: 44px; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 8px; padding: 0 0.5rem; }
 .avatar-scrub { display: grid; gap: 0.25rem; width: min(100%, 360px); }
 .avatar-scrub input { width: 100%; min-height: 44px; }
+
+/* words with confidence, conversation, privacy notice */
+.words { list-style: none; margin: 0 0 0.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.word { min-height: 44px; padding: 0.25rem 0.75rem; font: inherit; font-weight: 700; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 10px; cursor: pointer; }
+.word-pct { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
+.word--unsure { border-style: dashed; border-color: var(--warn); }
+.word--unsure .word-pct { color: var(--warn); font-weight: 700; }
+.word-edit { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; padding: 0.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.history { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.history h4 { margin: 0 0 0.25rem; }
+.history ol { margin: 0 0 0.5rem; padding-left: 1.5rem; }
+.top-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-start; }
+.notice { max-width: min(36rem, calc(100% - 2rem)); padding: 1.25rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; }
+.notice::backdrop { background: rgba(0, 0, 0, 0.6); }
+.notice ul { padding-left: 1.25rem; }
+.notice li { margin: 0.5rem 0; }

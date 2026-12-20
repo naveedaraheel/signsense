@@ -2,13 +2,17 @@ import { useEffect, useState } from "react";
 import CameraView from "./components/CameraView";
 import TextToSignPanel from "./components/TextToSignPanel";
 import SettingsBar from "./components/SettingsBar";
-import { applyPrefs, loadPrefs, savePrefs } from "./core/prefs";
+import PrivacyNotice from "./components/PrivacyNotice";
+import { applyPrefs, loadPrefs, loadRemember, savePrefs, setRemember } from "./core/prefs";
 
 export default function App() {
   const [prefs, setPrefs] = useState(loadPrefs);
+  const [remember, setRem] = useState(loadRemember);
+  const [notice, setNotice] = useState(() => !loadRemember()); // shown on first run and until the person agrees to be remembered
   useEffect(() => { applyPrefs(document.documentElement, prefs); savePrefs(prefs); }, [prefs]);
   return (
     <div className="app">
+      <PrivacyNotice open={notice} remember={remember} onDone={(r) => { setRem(r); setRemember(r, prefs); setNotice(false); }} />
       <a className="skip" href="#main">Skip to the camera and results</a>
       <header className="top">
         <div className="top-row">
@@ -16,7 +20,10 @@ export default function App() {
             <h1>SignSense</h1>
             <p>ASL and English, both ways. Everything runs on your device.</p>
           </div>
-          <SettingsBar prefs={prefs} onChange={setPrefs} />
+          <div className="top-actions">
+            <SettingsBar prefs={prefs} onChange={setPrefs} />
+            <button type="button" className="btn btn--small" onClick={() => setNotice(true)}>Privacy notice</button>
+          </div>
         </div>
         <details className="howto">
           <summary>How to use it</summary>
@@ -30,7 +37,7 @@ export default function App() {
         </details>
       </header>
       <main id="main" tabIndex={-1}>
-        <CameraView />
+        <CameraView prefs={prefs} />
         <TextToSignPanel />
       </main>
     </div>

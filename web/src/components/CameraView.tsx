@@ -9,7 +9,9 @@ import type { ContextModel } from "../core/context";
 import { Recogniser, loadClassifier, loadContext, type ShownResult } from "../core/recogniser";
 import { MIN_SAMPLES, PersonalModel, evaluatePersonal, type EvalResult } from "../core/personal";
 import { KEEP_FLAG, idbBackend } from "../core/personalStore";
-import type { Scenario } from "../types";
+import { DEFAULT_PREFS, type Prefs } from "../core/prefs";
+import { addWord, finishTurn, removeAt, replaceAt, type Turn, type Word } from "../core/sentence";
+import type { Scenario, SignCandidate } from "../types";
 import RecognitionPanel, { type ModelStatus } from "./RecognitionPanel";
 import TeachPanel from "./TeachPanel";
 import VideoTestPanel from "./VideoTestPanel";
@@ -27,7 +29,7 @@ interface Readout { hands: number; pose: boolean; face: boolean; fps: number; li
 const NO_MS: Timing = { hands: 0, pose: 0, face: 0, frame: 0 };
 const EMPTY: Readout = { hands: 0, pose: false, face: false, fps: 0, lighting: "ok", ms: NO_MS };
 
-export default function CameraView() {
+export default function CameraView({ prefs = DEFAULT_PREFS }: { prefs?: Prefs }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -53,7 +55,10 @@ export default function CameraView() {
   const [scenario, setScenario] = useState<Scenario>("general");
   const [useContext, setUseContext] = useState(true);
   const [focus, setFocus] = useState(false); // off until `python -m src.focus_eval` shows a gain on real clips
-  const [sentence, setSentence] = useState<string[]>([]);
+  const [words, setWords] = useState<Word[]>([]);
+  const [history, setHistory] = useState<Turn[]>([]);
+  const sentence = useMemo(() => words.map((w) => w.gloss), [words]);
+  useEffect(() => { if (!prefs.history) setHistory([]); }, [prefs.history]);
   const [handledEnd, setHandledEnd] = useState<number | null>(null);
   const latestEnd = results[0]?.end ?? null;
 
@@ -365,10 +370,14 @@ export default function CameraView() {
       <RecognitionPanel model={model} running={running} signing={signing} faceOn={faceOn} results={results}
         context={context} scenario={scenario} onScenario={setScenario} useContext={useContext} onUseContext={setUseContext}
         sentence={sentence} handledEnd={handledEnd}
-        onConfirm={(g) => { setSentence((s) => [...s, g]); setHandledEnd(latestEnd); }}
+        words={words} prefs={prefs} history={history}
+        onConfirm={(gloss: string, prob: number, alts: SignCandidate[]) => { setWords((w) => addWord(w, { gloss, prob, alts })); setHandledEnd(latestEnd); }}
         onSkip={() => setHandledEnd(latestEnd)}
-        onUndo={() => setSentence((s) => s.slice(0, -1))}
-        onClear={() => { setSentence([]); setHandledEnd(latestEnd); }}
+        onUndo={() => setWords((w) => w.slice(0, -1))}
+        onClear={() => { setWords([]); setHandledEnd(latestEnd); }}
+        onEditWord={(i: number, gloss: string | null) => setWords((w) => (gloss === null ? removeAt(w, i) : replaceAt(w, i, gloss)))}
+        onFinish={(english: string) => { if (prefs.history) setHistory((h) => finishTurn(h, words, english, Date.now())); setWords([]); setHandledEnd(latestEnd); }}
+        onClearHistory={() => setHistory([])}
         personal={personalRef.current} usePersonal={usePersonal} taughtVersion={taughtVersion} focus={focus} onFocus={setFocus} />
 
       <details className="more">
