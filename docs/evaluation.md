@@ -165,3 +165,19 @@ NOT re-measured; the shipped context.json is built from all 128, so the page's c
 what those tables describe. To refresh the numbers run `python -m src.context_eval --name cnn_live` (needs the clip data).
 Phrases that are not in the library get an English sentence from a few grammar rules (e.g. "ME KNEE PAIN" -> "My knee
 hurts.") or, failing that, the words in order; the page labels which of the three was used.
+
+## Still to measure (20 Dec 2026)
+Nothing in these tables is measured yet. Fill them from real runs and keep the date, the machine and the number of signs.
+
+**NFR-1, latency from the end of a sign to the guesses appearing** (the page prints "Ready X ms after the sign ended" under the guesses; target under 1000 ms on a laptop, under 2000 ms on a phone).
+
+| Device (model, browser) | Signs timed | Median ms | Slowest ms | Under target? |
+|---|---|---|---|---|
+| laptop: TO MEASURE | 20 | | | |
+| phone: TO MEASURE | 20 | | | |
+
+**NFR-2, frames per second** (the status line shows live FPS; target 15). Earlier notes (`docs/m1a_test_notes.md`) record 9 to 12 FPS on the team laptop. Re-measure with the final build and say which trackers ran.
+
+**NFR-4, accessibility check by a person.** Do the whole flow with only the keyboard (Tab, Shift+Tab, Enter, Space, Esc) and then once with a screen reader (Narrator on Windows: Win+Ctrl+Enter). Note anything that cannot be reached, has no label, or is announced wrongly.
+
+**English to sign (FR-14, 16, 17).** 262 of 297 signs have a clip; 35 do not (LOOK, WELL, LITTLE, HUNDRED, HAND, FINGER, CHEST, LEG, KNEE, FOOT, FEVER, RASH, BLEED, FAINT, BROKEN, BURN, ITCH, SWELL, CLINIC, PHARMACY, PILL, SHOT, AMBULANCE, DIET, ACCOUNT, CREDIT, WITHDRAW, CASH, FEE, ID, PASSWORD, BILL, APPLY, INCOME, JOB). The sign order produced by `toSigns.ts` is rule-based and has not been reviewed by a fluent signer.
